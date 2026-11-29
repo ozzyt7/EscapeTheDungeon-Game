@@ -35,14 +35,17 @@ struct monster {
     int dmg;
     int monsterNum;
     int shieldIncrOnDeath; 
-    char *monsterMsg[5];
 
+    //index 0 = NameTag display, index 1 = Name regular, index 2 = First msg, index 3 = Death msg, index 4 = Death msg on usr death
+    char *monsterMsg[5]; 
 };
 
+//Game functions
 void preGame();
 int battleFunction(struct player*, struct monster*, struct upgrade*);
-int fifthBttl(struct player*, struct monster*, struct upgrade*);
+int finalBttl(struct player*, struct monster*, struct upgrade*);
 
+//Functions that support game
 int playAgain();
 int atkFunction(int, struct player*, struct monster*, struct upgrade*);
 void dmgTakenFunction(int, struct player*, struct monster*, struct upgrade*);
@@ -53,6 +56,7 @@ void displayName(int, char *);
 void displayHpBar(int, int, struct monster*);
 void displayMsg(int, char *);
 
+//Functions that handle upgrades
 void upgradeAdd(struct player*, struct upgrade*, int);
 int upgradeCheckpoint(struct upgrade*);
 void ashesDecayFunction(struct monster*, struct upgrade*);
@@ -63,6 +67,7 @@ void lastStandSuccessFunction(struct player*, struct upgrade*);
 void poisonFunction(struct monster*, struct upgrade*);
 int sneakAtkFunction(struct monster*, struct upgrade*, char *, char *, int, int);
 
+//Functions that diplay images to usr 
 void firstMonsterDisplay();
 void firstMonsterDisplayDeath();
 void secondMonsterDisplay();
@@ -214,7 +219,7 @@ int main(){
         upgradeAdd(playerPtr, upgPtr, upgSelected);
         sleep(2);
 
-        int finalPhase = fifthBttl(playerPtr, m5, upgPtr);
+        int finalPhase = finalBttl(playerPtr, m5, upgPtr);
         if (!finalPhase){
         break;
         }
@@ -387,7 +392,7 @@ int battleFunction(struct player *ptrPlayer, struct monster *monsterPtr, struct 
    return playAgain();
 }
 
-int fifthBttl(struct player *ptrPlayer, struct monster *monsterPtr, struct upgrade *ptrUpg){
+int finalBttl(struct player *ptrPlayer, struct monster *monsterPtr, struct upgrade *ptrUpg){
     int firstMsgDisplay = 1, maxHp = monsterPtr->hp / 4, secondPhaseDisplay = 1, secondPhaseTrigger = 0;
     char inputArr[4], phase2Msg[77] = "IT SEEMS I UNDERESTIMATED YOUR ABILITY!! YOU'VE FORCED ME TO PUT MY ALL IN!!";
                 
@@ -910,7 +915,7 @@ void upgradeAdd(struct player *ptrPlayer, struct upgrade *ptrUpg, int upgInput){
             ptrUpg->shieldBuff += 30;
             break;
         case 3:
-            ptrUpg->extraHpBonus += 1;
+            (ptrUpg->extraHpBonus)++;
             break;
         case 4:
             ptrUpg->isSneakAtk = 1;
