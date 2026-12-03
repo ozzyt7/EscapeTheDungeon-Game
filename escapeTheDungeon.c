@@ -1082,7 +1082,7 @@ int upgradeCheckpoint(struct upgrade *ptrUpg){
                 printf("\nUpgrade Added: %s\n", *(upgArr + option3));
                 return option3 + 1;
             case 4:
-                return 30;
+                return -1;
             default:
                 printf("\nInvalid Input. Please only select either 1, 2, 3 or 4 and don't include spaces.\n\n");
                 continue;
