@@ -5,6 +5,72 @@
 #include <stdlib.h>
 #include <time.h>
 
+#define UPGDESCRIPTION1 \
+"Coat your attacks in a poison derived from the elusive underdweller Echis, dealing an additional 5 damage points " \
+"to all monsters after each attack!\n"
+
+#define UPGDESCRIPTION2 \
+"Belonging to the goddess Patrona, she bestows her blessings only on winners.\nGain her favour and honour her in battle." \
+"\nUnder the aegis of Patrona and upon victory after each battle, she grants an additional 30 shield points!\n"
+
+#define UPGDESCRIPTION3 \
+"Stolen from the carcass of the giant Convex The Panoptic, who fell in the Great Battle of Strenua,\nuse a shard from his eye " \
+"to increase your chance of finding a health packet by 10%!\n"
+
+#define UPGDESCRIPTION4 \
+"Twin trickster gods, Sleip and Sylix, love horseplay and tormenting unsuspecting individuals with their antics.\nThey see your " \
+"plight and wish to aid in your predicament, or so it seems.\nThey offer a potion that will turn you invisible and allow you to " \
+"sneak past the monster and bypass the next battle.\nHowever, the potion has a 60% chance of failing midway through, which will " \
+"reveal your plan to the monster,\nenraging it and causing the monster to start battle with 20% more health!\n"
+
+#define UPGDESCRIPTION5 \
+"Iractus attempted to squirm his way out of a deal made with celestial deities and witnessed his homeworld get destroyed.\nAs the " \
+"sole survivor and cursed to wander the cosmos in solitude for eons,\ntake this potion infused with all his hatred and agony and " \
+"increase the damage of power attacks by 20%!\n"
+
+#define UPGDESCRIPTION6 \
+"The benevolent Silvanus, king of the realm Sobek, detests hardship of any kind.\nImprisoned by his 13 sons, who all later perished " \
+"due to infighting, for they all vied for his title.\nUpon returning, Silvanus held no hate in his heart and simply wished to feel " \
+"the wind kiss his face and see flowers bloom.\nHe takes pity on your suffering and hopes to ease your pain.\nReceive this elixir " \
+"from his prized treasury and be given a new life upon death!\n"
+
+#define UPGDESCRIPTION7 \
+"Meikai, ruler of the underworld, loves a gamble and craves a rich variety of souls.\nShe has an abundance of human souls but few " \
+"monster souls. Use this staff to summon her and strike a bargain.\nIf you die, Meikai will postpone your trip to the afterlife and " \
+"grant you the state of Last Stand.\nWith 1 health point, you will get 1 final chance to slay the monster.\nIf successful, Meikai will " \
+"swap your souls, and the monster will take your place.\nYou will be replenished with full health, and Meikai will drag the monster down " \
+"to her domain!\nFail to finish off the creature, and be damned to the greuling depths of Meikai's making to suffer for all eternity!\n"
+
+#define UPGDESCRIPTION8 \
+"The Istrians, a magical race from the planet Olm.\nEvery day the sun would lie its head to rest at sunset and awake at sunrise." \
+"\nOne night during its slumber, the Istrians snuck up and covered the sun in their bewitched blanket.\nThis entrapped the sun " \
+"in perpetual dormancy, and it never rose again, engulfing the entire world in darkness forever.\nEnchant your attack with this " \
+"blanket, triggering the monster to sleep for one turn\nwhere it will do no damage to you!\n(To use this ability, add the letter " \
+"b to your attack, ex: 1b or 1B)\n"
+
+#define UPGDESCRIPTION9 \
+"Ridiculed from birth for being born weakest in his clan, Avaritia trained and longed for power.\nHe ascended to its leader, " \
+"but his greed for control never diminished.\nHe ceaselessly expands his dominion solely using force and extends his arms to " \
+"those who share his lust for power.\nEmbrace his arms and gain an additional power attack, though he'll eventually come for what's yours!\n"
+
+#define UPGDESCRIPTION10 \
+"Keere, a primordial being, birthed her child Cappensis.\nIsolated for the majority of her existence, Keere felt joy raising her " \
+"daughter.\nHowever, Cappensis was abducted and later killed, with her corpse being discovered on the outer reaches of the realm of " \
+"Cornix.\nUpon viewing her daughter's body, Keere's screams echoed across the universe as she vowed vengeance upon the assailants." \
+"\nCharring the body, as her pain was unbearable, she scours the universe to this day searching for the cutthroats.\nCover yourself " \
+"with the cursed ashes, which harm all monsters, reducing their starting health by 8%!\n"
+
+#define UPGDESCRIPTION11 \
+"Little is known of the disgraced outlaw Hallog Latro.\nWanted in every realm, he gained notoriety by performing brazen heists\non " \
+"high-profile individuals whose wealth stretched across dimensions.\nHis run-and-gun methodology, coupled with his elaborate theatrics " \
+"during heists, became a spectacle\nfor witnesses to behold while simultaneously thwarting the most sophisticated and complex security " \
+"systems galaxies had to offer.\nTales of his infamous escapades spread throughout, reaching the far edges of the realms,\nand while " \
+"copycats have sprung up, very few have managed to live up to his reputation.\nStill on the run, you never know where Hallog will " \
+"strike next.\nUse this undetonated explosive device recovered from the scene of one of his crimes.\nAttach it onto monsters where " \
+"you do no damage for 1 turn, but after 2 turns the device will explode, unleashing 60 damage points!\n"
+
+
+
 struct player {
     int hp;
     int shield;
@@ -298,18 +364,18 @@ int battleFunction(struct player *ptrPlayer, struct monster *monsterPtr, struct 
         displayName(monsterPtr->monsterNum, monsterPtr->monsterMsg[0]);
 	    displayHpBar(maxHp, monsterPtr->monsterNum, monsterPtr);
         switch(monsterPtr->monsterNum){
-        case 1:
-            firstMonsterDisplay();
-            break;
-        case 2:
-            secondMonsterDisplay();
-            break;
-        case 3:
-            thirdMonsterDisplay();
-            break;
-        default:
-            fourthMonsterDisplay();
-            break;
+            case 1:
+                firstMonsterDisplay();
+                break;
+            case 2:
+                secondMonsterDisplay();
+                break;
+            case 3:
+                thirdMonsterDisplay();
+                break;
+            default:
+                fourthMonsterDisplay();
+                break;
         }
 
         if (firstMsgDisplay){
@@ -366,18 +432,18 @@ int battleFunction(struct player *ptrPlayer, struct monster *monsterPtr, struct 
             displayName(monsterPtr->monsterNum, monsterPtr->monsterMsg[0]);
 	        displayHpBar(maxHp, monsterPtr->monsterNum, monsterPtr);
  	        switch(monsterPtr->monsterNum){
-            case 1:
-                firstMonsterDisplayDeath();
-                break;
-            case 2:
-                secondMonsterDisplayDeath();
-                break;
-            case 3:
-                thirdMonsterDisplayDeath();
-                break;
-            default:
-                fourthMonsterDisplayDeath();
-                break;
+                case 1:
+                    firstMonsterDisplayDeath();
+                    break;
+                case 2:
+                    secondMonsterDisplayDeath();
+                    break;
+                case 3:
+                    thirdMonsterDisplayDeath();
+                    break;
+                default:
+                    fourthMonsterDisplayDeath();
+                    break;
             }
             displayMsg(monsterPtr->monsterNum, monsterPtr->monsterMsg[3]);
             ptrPlayer->shield += monsterPtr->shieldIncrOnDeath + ptrUpg->shieldBuff;
@@ -494,7 +560,8 @@ int finalBttl(struct player *ptrPlayer, struct monster *monsterPtr, struct upgra
 
 int playAgain(){   
     while (1){
-        char usrInput[5], *c = usrInput, r;
+        char usrInput[5], *usrInputPtr = usrInput;
+        int r;
         printf("\nYou died! Play Again?\n[1] Yes  [2] No\nInput: ");
         fgets(usrInput, sizeof(usrInput), stdin);
 	    if (feof(stdin)){
@@ -507,9 +574,9 @@ int playAgain(){
             while ((r = getchar()) != '\n' && r != EOF);
             continue;
         }
-        while (*c != '\n'){
-            *c = tolower(*c);
-            c++;
+        while (*usrInputPtr != '\n'){
+            *usrInputPtr = tolower(*usrInputPtr);
+            usrInputPtr++;
         }   
   
         if (strcmp(usrInput, "yes\n") == 0 || strcmp(usrInput, "1\n") == 0 || strcmp(usrInput, "1\n  ")==0 || strcmp(usrInput, " 1\n ") == 0
@@ -661,17 +728,17 @@ void extraHp(struct player *ptrPlayer, struct upgrade *upgPtr, int hpBonus){
 void displayName(int monsterNum, char *name){
     switch(monsterNum){
         case 3:
-        printf("\n\t\t\t");
-        break;
+            printf("\n\t\t\t");
+            break;
         case 4:
-        printf("\n\t\t\t\t  ");
-        break;
+            printf("\n\t\t\t\t  ");
+            break;
         case 5:
-        printf("\n\t\t\t\t ");
-        break;
+            printf("\n\t\t\t\t ");
+            break;
         default:
-        printf("\n\t\t  ");
-        break;
+            printf("\n\t\t  ");
+            break;
     }
     printf("*=*=");
     for (int x = 0; x < strlen(name); x+=2){
@@ -680,32 +747,32 @@ void displayName(int monsterNum, char *name){
     printf("*=*\n");
     switch(monsterNum){
         case 3:
-        printf("\t\t\t");
-        break;
+            printf("\t\t\t");
+            break;
         case 4:
-        printf("\t\t\t\t  ");
-        break;
+            printf("\t\t\t\t  ");
+            break;
         case 5:
-        printf("\t\t\t\t ");
-        break;
+            printf("\t\t\t\t ");
+            break;
         default:
-        printf("\t\t  ");
-        break;
+            printf("\t\t  ");
+            break;
     }
     printf("|   %s   |\n", name);
     switch(monsterNum){
         case 3:
-        printf("\t\t\t");
-        break;
+            printf("\t\t\t");
+            break;
         case 4:
-        printf("\t\t\t\t  ");
-        break;
+            printf("\t\t\t\t  ");
+            break;
         case 5:
-        printf("\t\t\t\t ");
-        break;
+            printf("\t\t\t\t ");
+            break;
         default:
-        printf("\t\t  ");
-        break;
+            printf("\t\t  ");
+            break;
     }
     printf("*=*=");
     for (int x = 0; x < strlen(name); x+=2){
@@ -965,17 +1032,17 @@ int upgradeCheckpoint(struct upgrade *ptrUpg){
     char upg9[25] = "Arms of Avaritia's Army\n";           //gain pw
     char upg10[20] = "Ashes of Cappensis\n";               //reduce monster starting health
     char upg11[22] = "Wolfram Psora Device\n";             //explosive attack
-    char upgDesc1[149] = "Coat your attacks in a poison derived from the elusive underdweller Echis, dealing an additional 5 damage points to all monsters after each attack!\n";
-    char upgDesc2[226] = "Belonging to the goddess Patrona, she bestows her blessings only on winners.\nGain her favour and honour her in battle.\nUnder the aegis of Patrona and upon victory after each battle, she grants an additional 30 shield points!\n";
-    char upgDesc3[184] = "Stolen from the carcass of the giant Convex The Panoptic, who fell in the Great Battle of Strenua,\nuse a shard from his eye to increase your chance of finding a health packet by 10%!\n";
-    char upgDesc4[486] = "Twin trickster gods, Sleip and Sylix, love horseplay and tormenting unsuspecting individuals with their antics.\nThey see your plight and wish to aid in your predicament, or so it seems.\nThey offer a potion that will turn you invisible and allow you to sneak past the monster and bypass the next battle.\nHowever, the potion has a 60% chance of failing midway through, which will reveal your plan to the monster,\nenraging it and causing the monster to start battle with 20% more health!\n";
-    char upgDesc5[301] = "Iractus attempted to squirm his way out of a deal made with celestial deities and witnessed his homeworld get destroyed.\nAs the sole survivor and cursed to wander the cosmos in solitude for eons,\ntake this potion infused with all his hatred and agony and increase the damage of power attacks by 20%!\n";
-    char upgDesc6[448] = "The benevolent Silvanus, king of the realm Sobek, detests hardship of any kind.\nImprisoned by his 13 sons, who all later perished due to infighting, for they all vied for his title.\nUpon returning, Silvanus held no hate in his heart and simply wished to feel the wind kiss his face and see flowers bloom.\nHe takes pity on your suffering and hopes to ease your pain.\nReceive this elixir from his prized treasury and be given a new life upon death!\n"; 
-    char upgDesc7[658] = "Meikai, ruler of the underworld, loves a gamble and craves a rich variety of souls.\nShe has an abundance of human souls but few monster souls. Use this staff to summon her and strike a bargain.\nIf you die, Meikai will postpone your trip to the afterlife and grant you the state of Last Stand.\nWith 1 health point, you will get 1 final chance to slay the monster.\nIf successful, Meikai will swap your souls, and the monster will take your place.\nYou will be replenished with full health, and Meikai will drag the monster down to her domain!\nFail to finish off the creature, and be damned to the greuling depths of Meikai's making to suffer for all eternity\n";
-    char upgDesc8[542] = "The Istrians, a magical race from the planet Olm.\nEvery day the sun would lie its head to rest at sunset and awake at sunrise.\nOne night during its slumber, the Istrians snuck up and covered the sun in their bewitched blanket.\nThis entrapped the sun in perpetual dormancy, and it never rose again, engulfing the entire world in darkness forever.\nEnchant your attack with this blanket, triggering the monster to sleep for one turn\nwhere it will do no damage to you!\n(To use this ability, add the letter b to your attack, ex: 1b or 1B)\n";
-    char upgDesc9[384] = "Ridiculed from birth for being born weakest in his clan, Avaritia trained and longed for power.\nHe ascended to its leader, but his greed for control never diminished.\nHe ceaselessly expands his dominion solely using force and extends his arms to those who share his lust for power.\nEmbrace his arms and gain an additional power attack, though he'll eventually come for what's yours!\n";
-    char upgDesc10[601] = "Keere, a primordial being, birthed her child Cappensis.\nIsolated for the majority of her existence, Keere felt joy raising her daughter.\nHowever, Cappensis was abducted and later killed, with her corpse being discovered on the outer reaches of the realm of Cornix.\nUpon viewing her daughter's body, Keere's screams echoed across the universe as she vowed vengeance upon the assailants.\nCharring the body, as her pain was unbearable, she scours the universe to this day searching for the cutthroats.\nCover yourself with the cursed ashes, which harm all monsters, reducing their starting health by 8%!\n";
-    char upgDesc11[883] = "Little is known of the disgraced outlaw Hallog Latro.\nWanted in every realm, he gained notoriety by performing brazen heists\non high-profile individuals whose wealth stretched across dimensions.\nHis run-and-gun methodology, coupled with his elaborate theatrics during heists, became a spectacle\nfor witnesses to behold while simultaneously thwarting the most sophisticated and complex security systems galaxies had to offer.\nTales of his infamous escapades spread throughout, reaching the far edges of the realms,\nand while copycats have sprung up, very few have managed to live up to his reputation.\nStill on the run, you never know where Hallog will strike next.\nUse this undetonated explosive device recovered from the scene of one of his crimes.\nAttach it onto monsters where you do no damage for 1 round, but after 2 turns the device will explode, unleashing 60 damage points!\n";
+    char upgDesc1[149] = UPGDESCRIPTION1;
+    char upgDesc2[226] = UPGDESCRIPTION2;
+    char upgDesc3[184] = UPGDESCRIPTION3;
+    char upgDesc4[486] = UPGDESCRIPTION4;
+    char upgDesc5[301] = UPGDESCRIPTION5;
+    char upgDesc6[448] = UPGDESCRIPTION6;
+    char upgDesc7[658] = UPGDESCRIPTION7;
+    char upgDesc8[542] = UPGDESCRIPTION8;
+    char upgDesc9[384] = UPGDESCRIPTION9;
+    char upgDesc10[601] = UPGDESCRIPTION10;
+    char upgDesc11[882] = UPGDESCRIPTION11;
 
     char *upgArr[11] = {upg1, upg2, upg3, upg4, upg5, upg6, upg7, upg8, upg9, upg10, upg11};
     char *upgArrDesc[11] = {upgDesc1, upgDesc2, upgDesc3, upgDesc4, upgDesc5, upgDesc6, upgDesc7, upgDesc8, upgDesc9, upgDesc10, upgDesc11};
