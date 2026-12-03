@@ -5,6 +5,7 @@
 #include <stdlib.h>
 #include <time.h>
 
+//Descriptions of upgrades 
 #define UPGDESCRIPTION1 \
 "Coat your attacks in a poison derived from the elusive underdweller Echis, dealing an additional 5 damage points " \
 "to all monsters after each attack!\n"
@@ -19,7 +20,7 @@
 
 #define UPGDESCRIPTION4 \
 "Twin trickster gods, Sleip and Sylix, love horseplay and tormenting unsuspecting individuals with their antics.\nThey see your " \
-"plight and wish to aid in your predicament, or so it seems.\nThey offer a potion that will turn you invisible and allow you to sneak " \
+"plight and wish to aid in your predicament, or so it seems. They offer a potion that will turn you invisible\nand allow you to sneak " \
 "past the monster and bypass the next battle. However, the potion has a 60% chance of failing midway through,\nwhich will reveal your plan " \
 "to the monster, enraging it and causing the monster to start battle with 20% more health!\n"
 
@@ -149,7 +150,7 @@ void endDisplay();
 
 //returning 0 means player exits game, returning 1 means wants to restart game, returning 2 means player advances to next stage
 int main(){
-    preGame();    
+    preGame();
     int cap = 10;
     char *name = (char *)malloc(cap);
     if (!name){
@@ -228,11 +229,14 @@ int main(){
         char m5NameTag[22] = "BLUGGARD THE WRETCHED", m5UsrDthMsg[89] = "THIS WAS QUITE ENTERTAINING! IT WAS A VALIANT EFFORT! STAND PROUD HUMAN YOU ARE STRONG!!", m5Name[22] = "Bluggard The Wretched";
         m5->monsterMsg[0] = m5NameTag, m5->monsterMsg[1] = m5Name, m5->monsterMsg[2] = m5FirstMsg, m5->monsterMsg[3] = m5DeathMsg, m5->monsterMsg[4] = m5UsrDthMsg;
 
+        
+        if (!battleFunction(playerPtr, m1, upgPtr)){
+            break;
+        }
 
-        battleFunction(playerPtr, m1, upgPtr);
 	    extraHp(playerPtr, upgPtr, 30);
         upgSelected = upgradeCheckpoint(upgPtr);
-        if (upgSelected == -1){
+        if (!upgSelected){
             break;
         }
         upgradeAdd(playerPtr, upgPtr, upgSelected);
@@ -247,7 +251,7 @@ int main(){
         }
         extraHp(playerPtr, upgPtr, 30);
         upgSelected = upgradeCheckpoint(upgPtr);
-        if (upgSelected == -1){
+        if (!upgSelected){
             break;
         }
         upgradeAdd(playerPtr, upgPtr, upgSelected);
@@ -262,7 +266,7 @@ int main(){
 	    }
         extraHp(playerPtr, upgPtr, 40);
         upgSelected = upgradeCheckpoint(upgPtr);
-        if (upgSelected == -1){
+        if (!upgSelected){
             break;
         }
         upgradeAdd(playerPtr, upgPtr, upgSelected);
@@ -277,7 +281,7 @@ int main(){
         }
         extraHp(playerPtr, upgPtr, 50);
         upgSelected = upgradeCheckpoint(upgPtr);
-        if (upgSelected == -1){
+        if (!upgSelected){
             break;
         }
         upgradeAdd(playerPtr, upgPtr, upgSelected);
@@ -1061,7 +1065,7 @@ int upgradeCheckpoint(struct upgrade *ptrUpg){
         int input = getInput(upgSelect, sizeof(upgSelect), ptrUpg);
         
         if (input == -1){
-            return -1;
+            return 0;
         }
         if (!input){
             continue;
@@ -1078,7 +1082,7 @@ int upgradeCheckpoint(struct upgrade *ptrUpg){
                 printf("\nUpgrade Added: %s\n", *(upgArr + option3));
                 return option3 + 1;
             case 4:
-                return 0;
+                return 30;
             default:
                 printf("\nInvalid Input. Please only select either 1, 2, 3 or 4 and don't include spaces.\n\n");
                 continue;
