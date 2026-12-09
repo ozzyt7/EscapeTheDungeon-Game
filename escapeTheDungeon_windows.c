@@ -205,6 +205,8 @@ int main(){
     Sleep(1000);
 
     while (1){
+
+        //Initialize game components
         struct player user = {120, 0, 10, 5, 30, 50, 30, 0}, *playerPtr = &user;
         struct monster firstM = {60, 10, 1, 30}, secondM = {120, 10, 2, 50}, thirdM = {200, 10, 3, 100}, fourthM = {260, 20, 4, 150}, fifthM = {340, 20, 5};
         struct monster *m1 = &firstM, *m2 = &secondM, *m3 = &thirdM, *m4 = &fourthM, *m5 = &fifthM;
@@ -232,6 +234,7 @@ int main(){
         m5->monsterMsg[0] = m5NameTag, m5->monsterMsg[1] = m5Name, m5->monsterMsg[2] = m5FirstMsg, m5->monsterMsg[3] = m5DeathMsg, m5->monsterMsg[4] = m5UsrDthMsg;
 
 
+        //Start game
         if (!battleFunction(playerPtr, m1, upgPtr)){
             break;
         }
