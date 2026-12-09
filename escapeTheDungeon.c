@@ -55,7 +55,7 @@
 
 #define UPGDESCRIPTION10 \
 "Keere, a primordial being, birthed her child Cappensis. Isolated for the majority of her existence, Keere felt joy raising her daughter. However, " \
-"Cappensis was abducted and later killed,\nwith her corpse being discovered on the outer reaches of the realm of Cornix. Upon viewing her daughter's " \
+"Cappensis was abducted and later killed,\nwith her corpse being discovered on the outer reaches of the realm Cornix. Upon viewing her daughter's " \
 "body, Keere's screams echoed across the universe as she vowed vengeance upon the assailants.\nCharring the body, as her pain was unbearable, she " \
 "scours the universe to this day searching for the cutthroats. Cover yourself with the cursed ashes, which harm all monsters, reducing their starting" \
 "\nhealth by 8%!\n"
@@ -1043,7 +1043,7 @@ int upgradeCheckpoint(struct upgrade *ptrUpg){
     char upgDesc7[658] = UPGDESCRIPTION7;
     char upgDesc8[542] = UPGDESCRIPTION8;
     char upgDesc9[384] = UPGDESCRIPTION9;
-    char upgDesc10[601] = UPGDESCRIPTION10;
+    char upgDesc10[598] = UPGDESCRIPTION10;
     char upgDesc11[882] = UPGDESCRIPTION11;
 
     char *upgArr[11] = {upg1, upg2, upg3, upg4, upg5, upg6, upg7, upg8, upg9, upg10, upg11};
