@@ -664,8 +664,8 @@ void dmgTakenFunction(int input, struct player *ptrPlayer, struct monster *ptrMo
         if (ptrPlayer->shield < 0){
             ptrPlayer->hp += ptrPlayer->shield;
             ptrPlayer->shield = 0;
-            }
         }
+    }
    else{
        ptrPlayer->hp -= ptrMonster->dmg;
     }
@@ -1106,9 +1106,10 @@ void explosiveFunction(struct monster* monsterPtr, struct upgrade* upgPtr){
     }
 
     if (upgPtr->explosiveTimer == 3){
-        monsterPtr->hp -= 60;
+        int explosionDmg = 60;
+        monsterPtr->hp -= explosionDmg;
         upgPtr->explosiveTimer = 0;
-        printf("\n\nThe explosive has detonated dealing 60 damage points to the monster!\n\n");
+        printf("\n\nThe explosive has detonated dealing %d damage points to the monster!\n\n", explosionDmg);
         return;
     }
     (upgPtr->explosiveTimer)++;
@@ -1139,8 +1140,9 @@ void lastStandSuccessFunction(struct player *ptrPlayer, struct upgrade *ptrUpg){
 }
 
 void poisonFunction(struct monster *mPtr, struct upgrade *upgPtr){
-    mPtr->hp -= 5 * upgPtr->poison;
-    printf("\nPoison flows through the monster, inflicting another %d damage points!\n", 5 * upgPtr->poison);
+    int poisonDmg = 5 * upgPtr->poison;
+    mPtr->hp -= poisonDmg;
+    printf("\nPoison flows through the monster, inflicting another %d damage points!\n", poisonDmg);
     return;
 }
 
