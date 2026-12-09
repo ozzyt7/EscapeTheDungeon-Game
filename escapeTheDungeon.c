@@ -203,8 +203,8 @@ int main(){
     sleep(1);
 
     while (1){
-        struct player user = {120, 0, 10, 5, 30, 50, 30, 0}, *playerPtr = &user;
-        struct monster firstM = {60, 10, 1, 30}, secondM = {120, 10, 2, 50}, thirdM = {200, 10, 3, 100}, fourthM = {260, 20, 4, 150}, fifthM = {340, 20, 5};
+        struct player user = {520, 0, 100, 5, 30, 50, 30, 0}, *playerPtr = &user;
+        struct monster firstM = {60, 10, 1, 30}, secondM = {120, 10, 2, 50}, thirdM = {200, 10, 3, 100}, fourthM = {260, 20, 4, 150}, fifthM = {340, 2000, 5};
         struct monster *m1 = &firstM, *m2 = &secondM, *m3 = &thirdM, *m4 = &fourthM, *m5 = &fifthM;
         struct upgrade upgradeList = {0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0}, *upgPtr = &upgradeList;
         int upgSelected;
@@ -226,7 +226,7 @@ int main(){
         m4->monsterMsg[0] = m4NameTag, m4->monsterMsg[1] = m4Name, m4->monsterMsg[2] = m4FirstMsg, m4->monsterMsg[3] = m4DeathMsg, m4->monsterMsg[4] = m4UsrDthMsg;
 
         char m5FirstMsg[90] = "WHAT'S THIS, YOU SUBDUED THE OTHERS?! HOW INTERESTING, YOU CAME THIS FAR JUST TO LOSE!!", m5DeathMsg[106] = "RAAAAAAHHH!! INCONCEIVABLE! CURSE THOSE INSOLENT CREATURES FOR NOT STOPPING YOU, CAUSING THIS TRAVESTY!!!";
-        char m5NameTag[22] = "BLUGGARD THE WRETCHED", m5UsrDthMsg[89] = "THIS WAS QUITE ENTERTAINING! IT WAS A VALIANT EFFORT! STAND PROUD HUMAN YOU ARE STRONG!!", m5Name[22] = "Bluggard The Wretched";
+        char m5NameTag[22] = "BLUGGARD THE WRETCHED", m5UsrDthMsg[111] = "THIS WAS QUITE ENTERTAINING! YOU WERE ONE OF THE STRONGER ONES I'VE FOUGHT! STAND PROUD HUMAN YOU ARE STRONG!!", m5Name[22] = "Bluggard The Wretched";
         m5->monsterMsg[0] = m5NameTag, m5->monsterMsg[1] = m5Name, m5->monsterMsg[2] = m5FirstMsg, m5->monsterMsg[3] = m5DeathMsg, m5->monsterMsg[4] = m5UsrDthMsg;
 
         
