@@ -4,7 +4,7 @@
 #include <ctype.h>
 #include <stdlib.h>
 #include <time.h>
-//check for 1b
+
 //Descriptions of upgrades 
 #define UPGDESCRIPTION1 \
 "Coat your attacks in a poison derived from the elusive underdweller Echis, dealing an additional 5 damage points " \
@@ -99,14 +99,13 @@ struct monster {
     int monsterNum;
     int shieldIncrOnDeath; 
 
-    //index 0 = NameTag display, index 1 = Name regular, index 2 = First msg, index 3 = Death msg, index 4 = Death msg on usr death
-    char *monsterMsg[5]; 
+    //index 0 = NameTag display, index 1 = Name regular, index 2 = First msg, index 3 = Death msg, index 4 = Death msg on usr death, index 5 = second phase message
+    char *monsterMsg[6]; 
 };
 
 //Game functions
 void preGame();
 int battleFunction(struct player*, struct monster*, struct upgrade*);
-int finalBttl(struct player*, struct monster*, struct upgrade*);
 
 //Functions that support game
 int playAgain();
@@ -205,31 +204,50 @@ int main(){
     while (1){
 
         //Initialize game components
-        struct player user = {120, 0, 10, 5, 30, 50, 30, 0}, *playerPtr = &user;
-        struct monster firstM = {60, 10, 1, 30}, secondM = {120, 10, 2, 50}, thirdM = {200, 10, 3, 100}, fourthM = {260, 20, 4, 150}, fifthM = {340, 200, 5};
+        struct player user = {1200, 0, 10, 5, 30, 50, 30, 0}, *playerPtr = &user;
+        struct monster firstM = {60, 10, 1, 30}, secondM = {120, 10, 2, 50}, thirdM = {200, 10, 3, 100}, fourthM = {260, 20, 4, 150}, fifthM = {340, 20, 5, 0};
         struct monster *m1 = &firstM, *m2 = &secondM, *m3 = &thirdM, *m4 = &fourthM, *m5 = &fifthM;
         struct upgrade upgradeList = {0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0}, *upgPtr = &upgradeList;
         int upgSelected;
 
-        char m1FirstMsg[60] = "UGH, THERE'S MORE OF YOU? FINE, I'LL DEAL WITH YOU QUICKLY!", m1DeathMsg[59] = "WAIT, I'M DYING! WHAT, I WAS BESTED?! NO, THIS CAN'T BE!!!";
-        char m1NameTag[20] = "ESTREED THE ANGULAR", m1Name[20] = "Estreed The Angular";
+        char m1NameTag[20] = "ESTREED THE ANGULAR";
+        char m1Name[20] = "Estreed The Angular";
+        char m1FirstMsg[60] = "UGH, THERE'S MORE OF YOU? FINE, I'LL DEAL WITH YOU QUICKLY!";
+        char m1DeathMsg[59] = "WAIT, I'M DYING! WHAT, I WAS BESTED?! NO, THIS CAN'T BE!!!";
         m1->monsterMsg[0] = m1NameTag, m1->monsterMsg[1] = m1Name, m1->monsterMsg[2] = m1FirstMsg, m1->monsterMsg[3] = m1DeathMsg;
 
-        char m2FirstMsg[52] = "HAHA!! WHAT PUNY HUMAN THINKS HE CAN CHALLENGE ME?!", m2DeathMsg[44] = "IMPOSSIBLE!! HOW COULD THIS HAPPEN TO ME!!!";
-        char m2NameTag[18] = "REGIS THE TWISTED", m2UsrDthMsg[68] = "FOOLISH MORTAL! I PITY YOUR SIMPLE-MINDEDNESS!! I DIDN'T EVEN TRY!!", m2Name[18] = "Regis The Twisted";
+        
+        char m2NameTag[18] = "REGIS THE TWISTED";
+        char m2Name[18] = "Regis The Twisted"; 
+        char m2FirstMsg[52] = "HAHA!! WHAT PUNY HUMAN THINKS HE CAN CHALLENGE ME?!"; 
+        char m2DeathMsg[44] = "IMPOSSIBLE!! HOW COULD THIS HAPPEN TO ME!!!";
+        char m2UsrDthMsg[68] = "FOOLISH MORTAL! I PITY YOUR SIMPLE-MINDEDNESS!! I DIDN'T EVEN TRY!!";
         m2->monsterMsg[0] = m2NameTag, m2->monsterMsg[1] = m2Name, m2->monsterMsg[2] = m2FirstMsg, m2->monsterMsg[3] = m2DeathMsg, m2->monsterMsg[4] = m2UsrDthMsg;
 
-        char m3FirstMsg[63] = "OOOOHH HEHEEEE!! HOW DELICIOUS, MORE FLESH FOR ME TO CONSUME!!", m3DeathMsg[50] = "NOOOOOO!! MY FOOD!! YOU WOULD'VE BEEN SO TASTY!!!";
-        char m3NameTag[22] = "GROOOB THE INSATIABLE", m3UsrDthMsg[69] = "MINE! MINE! YOU'RE ALL MINEEEEEEE!! I WILL SAVOUR THIS TENDER MEAT!!", m3Name[22] = "Grooob The Insatiable";
+        
+        char m3NameTag[22] = "GROOOB THE INSATIABLE";
+        char m3Name[22] = "Grooob The Insatiable"; 
+        char m3FirstMsg[63] = "OOOOHH HEHEEEE!! HOW DELICIOUS, MORE FLESH FOR ME TO CONSUME!!"; 
+        char m3DeathMsg[50] = "NOOOOOO!! MY FOOD!! YOU WOULD'VE BEEN SO TASTY!!!";
+        char m3UsrDthMsg[69] = "MINE! MINE! YOU'RE ALL MINEEEEEEE!! I WILL SAVOUR THIS TENDER MEAT!!";
         m3->monsterMsg[0] = m3NameTag, m3->monsterMsg[1] = m3Name, m3->monsterMsg[2] = m3FirstMsg, m3->monsterMsg[3] = m3DeathMsg, m3->monsterMsg[4] = m3UsrDthMsg;
 
-        char m4FirstMsg[114] = "A-HUMPH! HOW DARE A MERE HUMAN TRY TO MEASURE UP TO THE LIKES OF ME! YOU AREN'T WORTHY OF BEING IN MY PRESENCE!", m4UsrDthMsg[84] = "KNOW YOUR PLACE MAGGOT!! JUST THE THOUGHT OF THESE FEEBLE BEINGS ASSAULTS MY BRAIN!";
-        char m4NameTag[20] = "GILTSPUR THE MIGHTY", m4DeathMsg[108] = "OUTRAGEOUS!!! YOU WILL RUE THIS DAY EARTHLING, I SWEAR IT!! I WILL RISE AGAIN! THE MIGHTY WILL NEVER FALL!!", m4Name[20] = "Giltspur The Mighty";
+
+        char m4NameTag[20] = "GILTSPUR THE MIGHTY"; 
+        char m4Name[20] = "Giltspur The Mighty";
+        char m4FirstMsg[114] = "A-HUMPH! HOW DARE A MERE HUMAN TRY TO MEASURE UP TO THE LIKES OF ME! YOU AREN'T WORTHY OF BEING IN MY PRESENCE!";
+        char m4DeathMsg[108] = "OUTRAGEOUS!!! YOU WILL RUE THIS DAY EARTHLING, I SWEAR IT!! I WILL RISE AGAIN! THE MIGHTY WILL NEVER FALL!!";
+        char m4UsrDthMsg[84] = "KNOW YOUR PLACE MAGGOT!! JUST THE THOUGHT OF THESE FEEBLE BEINGS ASSAULTS MY BRAIN!";
         m4->monsterMsg[0] = m4NameTag, m4->monsterMsg[1] = m4Name, m4->monsterMsg[2] = m4FirstMsg, m4->monsterMsg[3] = m4DeathMsg, m4->monsterMsg[4] = m4UsrDthMsg;
 
-        char m5FirstMsg[90] = "WHAT'S THIS, YOU SUBDUED THE OTHERS?! HOW INTERESTING, YOU CAME THIS FAR JUST TO LOSE!!", m5DeathMsg[106] = "RAAAAAAHHH!! INCONCEIVABLE! CURSE THOSE INSOLENT CREATURES FOR NOT STOPPING YOU, CAUSING THIS TRAVESTY!!!";
-        char m5NameTag[22] = "BLUGGARD THE WRETCHED", m5UsrDthMsg[111] = "THIS WAS QUITE ENTERTAINING! YOU WERE ONE OF THE STRONGER ONES I'VE FOUGHT! STAND PROUD HUMAN YOU ARE STRONG!!", m5Name[22] = "Bluggard The Wretched";
-        m5->monsterMsg[0] = m5NameTag, m5->monsterMsg[1] = m5Name, m5->monsterMsg[2] = m5FirstMsg, m5->monsterMsg[3] = m5DeathMsg, m5->monsterMsg[4] = m5UsrDthMsg;
+        
+        char m5NameTag[22] = "BLUGGARD THE WRETCHED";
+        char m5Name[22] = "Bluggard The Wretched"; 
+        char m5FirstMsg[90] = "WHAT'S THIS, YOU SUBDUED THE OTHERS?! HOW INTERESTING, YOU CAME THIS FAR JUST TO LOSE!!";
+        char m5DeathMsg[106] = "RAAAAAAHHH!! INCONCEIVABLE! CURSE THOSE INSOLENT CREATURES FOR NOT STOPPING YOU, CAUSING THIS TRAVESTY!!!";
+        char m5UsrDthMsg[111] = "THIS WAS QUITE ENTERTAINING! YOU WERE ONE OF THE STRONGER ONES I'VE FOUGHT! STAND PROUD HUMAN YOU ARE STRONG!!";
+        char m5Phase2Msg[77] = "IT SEEMS I UNDERESTIMATED YOUR ABILITY!! YOU'VE FORCED ME TO PUT MY ALL IN!!";
+        m5->monsterMsg[0] = m5NameTag, m5->monsterMsg[1] = m5Name, m5->monsterMsg[2] = m5FirstMsg, m5->monsterMsg[3] = m5DeathMsg, m5->monsterMsg[4] = m5UsrDthMsg, m5->monsterMsg[5] = m5Phase2Msg;
 
         
         //Start game
@@ -290,7 +308,7 @@ int main(){
         upgradeAdd(playerPtr, upgPtr, upgSelected);
         sleep(2);
 
-        int finalPhase = finalBttl(playerPtr, m5, upgPtr);
+        int finalPhase = battleFunction(playerPtr, m5, upgPtr);
         if (!finalPhase){
         break;
         }
@@ -322,7 +340,7 @@ void preGame(){
 
 
 int battleFunction(struct player *ptrPlayer, struct monster *monsterPtr, struct upgrade *ptrUpg){
-    int firstMsgDisplay = 1, maxHp;
+    int firstMsgDisplay = 1, maxHp, secondPhaseDisplay = 1, secondPhaseTrigger = 0;
     char inputArr[4];
     
     if (monsterPtr->monsterNum == 1){
@@ -341,8 +359,11 @@ int battleFunction(struct player *ptrPlayer, struct monster *monsterPtr, struct 
         case 3:
             printf("\nThe Third Monster Approaches\n");
             break;
-        default:
+        case 4:
             printf("\nThe Fourth Monster Approaches\n");
+            break;
+        default:
+            printf("\nThe Final Monster Approaches\n"); 
             break;
     }
     sleep(1);
@@ -378,8 +399,17 @@ int battleFunction(struct player *ptrPlayer, struct monster *monsterPtr, struct 
             case 3:
                 thirdMonsterDisplay();
                 break;
-            default:
+            case 4:
                 fourthMonsterDisplay();
+                break;
+            default:
+                if (monsterPtr->hp >170){
+                    fifthMonsterDisplayP1();
+                }
+                else{
+                    fifthMonsterDisplayP2();
+                    secondPhaseTrigger++;
+                }
                 break;
         }
 
@@ -387,7 +417,12 @@ int battleFunction(struct player *ptrPlayer, struct monster *monsterPtr, struct 
 	        displayMsg(monsterPtr->monsterNum, monsterPtr->monsterMsg[2]);
             firstMsgDisplay--;
         }
-
+        if (secondPhaseTrigger && secondPhaseDisplay){ 
+            displayMsg(monsterPtr->monsterNum, monsterPtr->monsterMsg[5]);
+            monsterPtr->dmg = 30;
+            printf("\n\nBluggard is ENRAGED!!! He fully comes alive and now deals %d damage points!\n\n", monsterPtr->dmg);
+            secondPhaseDisplay--;
+        }
         if (ptrPlayer->hp <= 0){
 		    if (ptrUpg->lastStand){
 		        lastStandFunction(ptrPlayer, ptrUpg);
@@ -446,13 +481,21 @@ int battleFunction(struct player *ptrPlayer, struct monster *monsterPtr, struct 
                 case 3:
                     thirdMonsterDisplayDeath();
                     break;
-                default:
+                case 4:
                     fourthMonsterDisplayDeath();
+                    break;
+                default:
+                    fifthMonsterDisplayDeathP2();
                     break;
             }
             displayMsg(monsterPtr->monsterNum, monsterPtr->monsterMsg[3]);
             ptrPlayer->shield += monsterPtr->shieldIncrOnDeath + ptrUpg->shieldBuff;
-            printf("\nYou defeated %s! You gained %d shield points!\n\n", monsterPtr->monsterMsg[1], monsterPtr->shieldIncrOnDeath + ptrUpg->shieldBuff);
+            if (monsterPtr->monsterNum == 5){
+                printf("\nYou defeated %s!\n\n\n", monsterPtr->monsterMsg[1]);
+            }
+            else{
+                printf("\nYou defeated %s! You gained %d shield points!\n\n", monsterPtr->monsterMsg[1], monsterPtr->shieldIncrOnDeath + ptrUpg->shieldBuff);
+            }
 	        sleep(3);
             return 2;        
         }   
@@ -463,105 +506,6 @@ int battleFunction(struct player *ptrPlayer, struct monster *monsterPtr, struct 
    return playAgain();
 }
 
-int finalBttl(struct player *ptrPlayer, struct monster *monsterPtr, struct upgrade *ptrUpg){
-    int firstMsgDisplay = 1, maxHp = monsterPtr->hp / 4, secondPhaseDisplay = 1, secondPhaseTrigger = 0;
-    char inputArr[4], phase2Msg[77] = "IT SEEMS I UNDERESTIMATED YOUR ABILITY!! YOU'VE FORCED ME TO PUT MY ALL IN!!";
-                
-    printf("\nThe Final Monster Approaches\n");  
-    sleep(1);
-    if (ptrUpg->isSneakAtk){
-        if (sneakAtkFunction(monsterPtr, ptrUpg, monsterPtr->monsterMsg[0], monsterPtr->monsterMsg[3], monsterPtr->monsterNum, maxHp)){
-            sleep(2);
-            return 2;
-        }
-        maxHp = monsterPtr->hp / 4;
-        sleep(2);
-    }
-    if (ptrUpg->ashesAtk){
-        ashesDecayFunction(monsterPtr, ptrUpg);
-        sleep(2);
-    }
-
-    while (1){
-        displayName(monsterPtr->monsterNum, monsterPtr->monsterMsg[0]);
-        displayHpBar(maxHp, monsterPtr->monsterNum, monsterPtr);
-        if (monsterPtr->hp > 170){
-	        fifthMonsterDisplayP1();
-	    }
-	    else{
-	        fifthMonsterDisplayP2();
-            secondPhaseTrigger++;
-	    }  
-        if (firstMsgDisplay){
-            displayMsg(monsterPtr->monsterNum, monsterPtr->monsterMsg[2]);
-            firstMsgDisplay--;
-        }
-        if (secondPhaseTrigger && secondPhaseDisplay){ 
-            displayMsg(monsterPtr->monsterNum, phase2Msg);
-            monsterPtr->dmg = 30;
-            printf("\n\nBluggard is ENRAGED!!! He fully comes alive and now deals 30 damage points!\n\n");
-            secondPhaseDisplay--;
-        }
-        if (ptrPlayer->hp <= 0){
-		    if (ptrUpg->lastStand){
-		        lastStandFunction(ptrPlayer, ptrUpg);
-                sleep(2);
-		        continue;
-		    }
-		    if (ptrUpg->newLife){
-                extraLife(ptrPlayer, ptrUpg);
-                sleep(2);
-                continue;
-		    }
-	        displayMsg(monsterPtr->monsterNum, monsterPtr->monsterMsg[4]);
-            break;
-        }
-                    
-        printf("\nHealth: %d \t Shield: %d \t Power Attacks: %d\n", ptrPlayer->hp, ptrPlayer->shield, ptrPlayer->pw);
-        if (ptrUpg->explosiveAtk){
-            printf("[1] Basic Attack\t[2] Power Attack\t[3] Enhanced Attack\t[4] Wolfram Psora Device\n\nChoose your attack: ");
-        }
-        else{
-            printf("[1] Basic Attack \t [2] Power Attack \t [3] Enhanced Attack\n\nChoose your attack: ");
-        }
-        int input = getInput(inputArr, sizeof(inputArr), ptrUpg);
-        if (input == -1){
-            return 0;
-        }
-        if (!input){
-            sleep(2);
-            continue;
-        }
-        if (!atkFunction(inputArr[0] - '0', ptrPlayer, monsterPtr, ptrUpg)){
-            sleep(2);
-            continue;
-        }
-        if (ptrUpg->explosiveTimer){
-            explosiveFunction(monsterPtr, ptrUpg);
-        }
-        sleep(1);
-                    
-        if (monsterPtr->hp <= 0){
-            if (ptrUpg->isLastStandSuccess){
-                lastStandSuccessFunction(ptrPlayer, ptrUpg);
-                sleep(2);
-            }
-            monsterPtr->hp = 0;
-            ptrUpg->explosiveTimer = 0;
-            displayName(monsterPtr->monsterNum, monsterPtr->monsterMsg[0]);
-            displayHpBar(maxHp, monsterPtr->monsterNum, monsterPtr);
-            fifthMonsterDisplayDeathP2();
-            displayMsg(monsterPtr->monsterNum, monsterPtr->monsterMsg[3]);
-            printf("\nYou defeated %s!\n\n\n", monsterPtr->monsterMsg[1]);
-            sleep(4);
-            return 2;
-        }
-        dmgTakenFunction(inputArr[1], ptrPlayer, monsterPtr, ptrUpg);
-        sleep(1);
-
-    }     
-    return playAgain();
-}
 
 int playAgain(){   
     while (1){
