@@ -127,7 +127,7 @@ void extraLife(struct player*, struct upgrade*);
 void lastStandFunction(struct player*, struct upgrade*);
 void lastStandSuccessFunction(struct player*, struct upgrade*);
 void poisonFunction(struct monster*, struct upgrade*);
-int sneakAtkFunction(struct monster*, struct upgrade*, char *, char *, int, int);
+int sneakAtkFunction(struct player*, struct monster*, struct upgrade*, char *, char *, int, int);
 
 //Functions that diplay images to usr 
 void firstMonsterDisplay();
@@ -204,7 +204,7 @@ int main(){
     while (1){
 
         //Initialize game components
-        struct player user = {1200, 0, 10, 5, 30, 50, 30, 0}, *playerPtr = &user;
+        struct player user = {120 , 0, 10, 5, 30, 50, 30, 0}, *playerPtr = &user;
         struct monster firstM = {60, 10, 1, 30}, secondM = {120, 10, 2, 50}, thirdM = {200, 10, 3, 100}, fourthM = {260, 20, 4, 150}, fifthM = {340, 20, 5, 0};
         struct monster *m1 = &firstM, *m2 = &secondM, *m3 = &thirdM, *m4 = &fourthM, *m5 = &fifthM;
         struct upgrade upgradeList = {0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0}, *upgPtr = &upgradeList;
@@ -369,7 +369,7 @@ int battleFunction(struct player *ptrPlayer, struct monster *monsterPtr, struct 
     sleep(1);
 
     if (ptrUpg->isSneakAtk){
-        if (sneakAtkFunction(monsterPtr, ptrUpg, monsterPtr->monsterMsg[0], monsterPtr->monsterMsg[3], monsterPtr->monsterNum, maxHp)){
+        if (sneakAtkFunction(ptrPlayer, monsterPtr, ptrUpg, monsterPtr->monsterMsg[0], monsterPtr->monsterMsg[3], monsterPtr->monsterNum, maxHp)){
             sleep(2);
             return 2;
         }
@@ -584,6 +584,10 @@ int atkFunction(int input, struct player *ptrPlayer, struct monster *ptrMonster,
         case 4:
             if (!ptrUpg->explosiveAtk){
                 printf("\nInvalid Input. You haven't acquired the Wolfram Psora Device yet!\n\n");
+                return 0;
+            }
+            if (ptrUpg->explosiveAtk && ptrUpg->explosiveTimer){
+                printf("\nYou cannot attach more than one device to the monster! Wait for the current device to detonate before attaching another one!\n");
                 return 0;
             }
             explosiveFunction(ptrMonster, ptrUpg);
@@ -1096,7 +1100,7 @@ void poisonFunction(struct monster *mPtr, struct upgrade *upgPtr){
     return;
 }
 
-int sneakAtkFunction(struct monster *mPtr, struct upgrade *upgPtr, char *monsterName, char *deathMsg, int monsterNum, int monsterHp){
+int sneakAtkFunction(struct player *playerPtr, struct monster *mPtr, struct upgrade *upgPtr, char *monsterName, char *deathMsg, int monsterNum, int monsterHp){
     (upgPtr->isSneakAtk)--;
     int monsterHpIncr, chanceNum = (rand() % 10) + 1;
 
@@ -1120,6 +1124,10 @@ int sneakAtkFunction(struct monster *mPtr, struct upgrade *upgPtr, char *monster
         }
         displayMsg(monsterNum, deathMsg);
         printf("\nYou use the potion and successfully sneak past the monster. You attack the creature from behind and defeat it in a single blow!\n");
+        if (monsterNum != 5){
+            printf("\nYou gain %d shield!\n", mPtr->shieldIncrOnDeath);
+            playerPtr->shield += mPtr->shieldIncrOnDeath;
+        }
         return 1;
     }
     monsterHpIncr = mPtr->hp * 0.20;
