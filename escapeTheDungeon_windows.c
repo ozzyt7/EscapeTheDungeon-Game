@@ -691,7 +691,10 @@ int getInput(char *input, int inputSize, struct upgrade *upgPtr){
         return 0;
     }
     if (input[1] != 10){
-        if (!upgPtr->blanketAtk && (input[1] == 66 || input[1] == 98)){
+        if (input[2] != '\n'){
+           printf("\nInvalid Input. Please don't include spaces and choose either only 1, 2 or 3.\n\n"); 
+        }
+        else if (!upgPtr->blanketAtk && (input[1] == 66 || input[1] == 98)){
             printf("\nInvalid Input. You don't possess Istrian's Blanket. Please don't include spaces and choose either only 1, 2 or 3.\n\n");
         }
         else if(input[1] != 66 && input[1] != 98){

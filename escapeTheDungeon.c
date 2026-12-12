@@ -4,7 +4,7 @@
 #include <ctype.h>
 #include <stdlib.h>
 #include <time.h>
-
+//check for 1b
 //Descriptions of upgrades 
 #define UPGDESCRIPTION1 \
 "Coat your attacks in a poison derived from the elusive underdweller Echis, dealing an additional 5 damage points " \
@@ -233,7 +233,7 @@ int main(){
 
         
         //Start game
-        if (!battleFunction(playerPtr, m1, upgPtr)){
+        if (!battleFunction(playerPtr, m1, upgPtr)){ //Impossible for user to die so no check for user death as its a practice enemy 
             break;
         }
 
@@ -690,7 +690,10 @@ int getInput(char *input, int inputSize, struct upgrade *upgPtr){
         return 0;
     }
     if (input[1] != 10){
-        if (!upgPtr->blanketAtk && (input[1] == 66 || input[1] == 98)){
+        if (input[2] != '\n'){
+           printf("\nInvalid Input. Please don't include spaces and choose either only 1, 2 or 3.\n\n"); 
+        }
+        else if (!upgPtr->blanketAtk && (input[1] == 66 || input[1] == 98)){
             printf("\nInvalid Input. You don't possess Istrian's Blanket. Please don't include spaces and choose either only 1, 2 or 3.\n\n");
         }
         else if(input[1] != 66 && input[1] != 98){
