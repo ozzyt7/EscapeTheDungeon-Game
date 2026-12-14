@@ -68,6 +68,7 @@
 "you never know where Hallog will strike next. Use this undetonated explosive device recovered from the scene of one of his crimes.\nAttach it onto monsters " \
 "where you do no damage for 1 turn, but after 2 turns the device will explode, unleashing 60 damage points!\n"
 
+
 struct player {
     int hp;
     int shield;
@@ -510,7 +511,7 @@ int battleFunction(struct player *ptrPlayer, struct monster *monsterPtr, struct 
 int playAgain(){   
     while (1){
         char usrInput[5], *usrInputPtr = usrInput;
-        int r;
+        int r, k = 0;
         printf("\nYou died! Play Again?\n[1] Yes  [2] No\nInput: ");
         fgets(usrInput, sizeof(usrInput), stdin);
 	    if (feof(stdin)){
@@ -523,20 +524,28 @@ int playAgain(){
             while ((r = getchar()) != '\n' && r != EOF);
             continue;
         }
-        while (*usrInputPtr != '\n'){
+        while (*usrInputPtr != '\0'){
+            if (*usrInputPtr == ' '){
+                for (unsigned long y = k; y < sizeof(usrInput) - 1; y++){
+                    char tmp = *(usrInput + (y + 1));
+                    *(usrInput + y) = tmp;
+                }
+                *(usrInput + sizeof(usrInput) - 1) =  '\0';
+                continue;    
+            }
             *usrInputPtr = tolower(*usrInputPtr);
             usrInputPtr++;
-        }   
-  
-        if (strcmp(usrInput, "yes\n") == 0 || strcmp(usrInput, "1\n") == 0 || strcmp(usrInput, "1\n  ")==0 || strcmp(usrInput, " 1\n ") == 0
-        || strcmp(usrInput, "  1\n") == 0 || strcmp(usrInput, "1 \n") == 0 || strcmp(usrInput, "1  \n") == 0){
+            k++;
+        }
+
+        if (strcmp(usrInput, "yes\n") == 0 || strcmp(usrInput, "1\n") == 0){
             return 1;
         }
-        if (strcmp(usrInput, "no\n") == 0 || strcmp(usrInput, " no\n") == 0 || strcmp(usrInput, "no\n ") == 0 || strcmp(usrInput, "no \n") == 0
-        || strcmp(usrInput, "2\n") == 0 || strcmp(usrInput, "  2\n") == 0 || strcmp(usrInput, "2\n  ") == 0 || strcmp(usrInput, "2 \n") == 0 || strcmp(usrInput, "2  \n") == 0){
+        if (strcmp(usrInput, "no\n") == 0 || strcmp(usrInput, "2\n") == 0){
             break;
         }
         printf("\n\nInvalid input. Please enter 1 or 2 or type yes or no!\n\n");
+        
     }
     return 0;
 }
@@ -1125,7 +1134,7 @@ int sneakAtkFunction(struct player *playerPtr, struct monster *mPtr, struct upgr
         displayMsg(monsterNum, deathMsg);
         printf("\nYou use the potion and successfully sneak past the monster. You attack the creature from behind and defeat it in a single blow!\n");
         if (monsterNum != 5){
-            printf("\nYou gain %d shield!\n", mPtr->shieldIncrOnDeath);
+            printf("\nYou gain %d shield for defeating the monster!\n", mPtr->shieldIncrOnDeath);
             playerPtr->shield += mPtr->shieldIncrOnDeath;
         }
         return 1;
