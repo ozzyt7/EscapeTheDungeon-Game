@@ -683,7 +683,7 @@ int critChance(struct player *ptrPlayer){
 	(ptrPlayer->critCount)++;
         if (ptrPlayer->critCount > 1){
 	    ptrPlayer->atkDmg += 10;
-	}
+	    }
         return 1;
     }
     return 0;
@@ -1129,9 +1129,9 @@ void lastStandFunction(struct player *ptrPlayer, struct upgrade *ptrUpg){
 }
 
 void lastStandSuccessFunction(struct player *ptrPlayer, struct upgrade *ptrUpg){
-    printf("\nYou escaped death and were successful in LAST STAND! You are rewarded with max health points!\n");
-    ptrPlayer->hp = 120;
     ptrUpg->isLastStandSuccess = 0;
+    ptrPlayer->hp = 120;
+    printf("\nYou escaped death and were successful in LAST STAND! You are rewarded with max health points!\n");
     return;
 }
 
