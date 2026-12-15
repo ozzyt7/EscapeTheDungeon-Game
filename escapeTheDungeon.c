@@ -74,7 +74,7 @@
 "the souls of children as his macabre and cruel mind viewed their remaining life as ripe for the taking, slaughtering dozens of them over decades. He ultimately " \
 "failed in his pursuits, as he was captured and later set aflame as punishment for his deeds. Remnants of his body were reduced to the dust he\ntried so hard to " \
 "avoid. Use this object, which is imbued with the vengeful spirits of his victims, and unleash them upon the next monster, dealing 80 damage points. However, due " \
-"to their unrelenting rage,\nit is difficult for them to recognize frined from foe. So, there is a 50% chance the children also attack you, causing 40 damage points!\n"
+"to their unrelenting rage,\nit is difficult for them to recognize friend from foe. So, there is a 50% chance the children also attack you, causing 40 damage points!\n"
 
 
 struct player {
