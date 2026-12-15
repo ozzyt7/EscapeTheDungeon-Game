@@ -43,7 +43,7 @@
 "to her domain!\nFail to finish off the creature, and be damned to the greuling depths of Meikai's making to suffer for all eternity!\n"
 
 #define UPGDESCRIPTION8 \
-"The Istrians, a magical race from the planet Olm.\nEvery day the sun would lie its head to rest at sunset and awake at sunrise." \
+"The Istrians, a magical race from the planet Olm.\nEvery day the sun would awake at sunrise and lie its head to rest at sunset." \
 "\nOne night during its slumber, the Istrians snuck up and covered the sun in their bewitched blanket.\nThis entrapped the sun " \
 "in perpetual dormancy, and it never rose again, engulfing the entire world in darkness forever.\nEnchant your attack with this " \
 "blanket, triggering the monster to sleep for one turn\nwhere it will do no damage to you!\n(To use this ability, add the letter " \
@@ -70,6 +70,13 @@
 "strike next.\nUse this undetonated explosive device recovered from the scene of one of his crimes.\nAttach it onto monsters where " \
 "you do no damage for 1 turn, but after 2 turns the device will explode, unleashing 60 damage points!\n"
 
+#define UPGDESCRIPTION12 \
+"The twisted Bocan was a prolific serial killer who terrorized the people of the planet Posy. Targeted for their lifespans being\nmysteriously longer than any " \
+"of the known species, Bocan was enthralled by the prospect of achieving immortality and desired to\nharness their life to unlock its secrets. He harvested " \
+"the souls of children as his macabre and cruel mind viewed their remaining life as ripe for the taking, slaughtering dozens of them over decades. He ultimately " \
+"failed in his pursuits, as he was captured and later set\naflame as punishment for his deeds. Remnants of his body were reduced to the dust he tried so hard to " \
+"avoid. Use this object, which is\nimbued with the vengeful spirits of his victims, and unleash them upon the next monster, dealing 80 damage points. However, due " \
+"to their\nunrelenting rage, it is difficult for them to recognize friend from foe. So, there is a 50% chance the children also attack you,\ncausing 40 damage points!\n"
 
 
 struct player {
@@ -95,6 +102,7 @@ struct upgrade {
     int ashesAtk;
     int explosiveAtk;
     int explosiveTimer;
+    int isBalloonAtk;
 };
 
 struct monster {
@@ -102,9 +110,7 @@ struct monster {
     int dmg;
     int monsterNum;
     int shieldIncrOnDeath; 
-
-    //index 0 = NameTag display, index 1 = Name regular, index 2 = First msg, index 3 = Death msg, index 4 = Death msg on usr death
-    char *monsterMsg[6]; 
+    char *monsterMsg[6]; //index 0 = NameTag display, index 1 = Name regular, index 2 = First msg, index 3 = Death msg, index 4 = Death msg on usr death, index 5 = second phase message
 };
 
 //Game functions
@@ -126,6 +132,7 @@ void displayMsg(int, char *);
 void upgradeAdd(struct player*, struct upgrade*, int);
 int upgradeCheckpoint(struct upgrade*);
 void ashesDecayFunction(struct monster*, struct upgrade*);
+void balloonAtkFunction(struct player*, struct monster*, struct upgrade*);
 void explosiveFunction(struct monster*, struct upgrade*);
 void extraLife(struct player*, struct upgrade*);
 void lastStandFunction(struct player*, struct upgrade*);
@@ -151,7 +158,7 @@ void endDisplay();
 
 //returning 0 means player exits game, returning 1 means wants to restart game, returning 2 means player advances to next stage
 int main(){
-    preGame();    
+    preGame();
     int cap = 10;
     char *name = (char *)malloc(cap);
     if (!name){
@@ -209,7 +216,7 @@ int main(){
         struct player user = {120, 0, 10, 5, 30, 50, 30, 0}, *playerPtr = &user;
         struct monster firstM = {60, 10, 1, 30}, secondM = {120, 10, 2, 50}, thirdM = {200, 10, 3, 100}, fourthM = {260, 20, 4, 150}, fifthM = {340, 20, 5, 0};
         struct monster *m1 = &firstM, *m2 = &secondM, *m3 = &thirdM, *m4 = &fourthM, *m5 = &fifthM;
-        struct upgrade upgradeList = {0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0}, *upgPtr = &upgradeList;
+        struct upgrade upgradeList = {0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0}, *upgPtr = &upgradeList;
         int upgSelected;
 
         char m1NameTag[20] = "ESTREED THE ANGULAR";
@@ -382,6 +389,10 @@ int battleFunction(struct player *ptrPlayer, struct monster *monsterPtr, struct 
         }
         Sleep(2000);
     }
+    if (ptrUpg->isBalloonAtk){
+        balloonAtkFunction(ptrPlayer, monsterPtr, ptrUpg);
+        Sleep(2);
+    }
     if (ptrUpg->ashesAtk){
         ashesDecayFunction(monsterPtr, ptrUpg);
         Sleep(2000);
@@ -404,7 +415,7 @@ int battleFunction(struct player *ptrPlayer, struct monster *monsterPtr, struct 
                 fourthMonsterDisplay();
                 break;
             default:
-                if (monsterPtr->hp >170){
+                if (monsterPtr->hp > 170){
                     fifthMonsterDisplayP1();
                 }
                 else{
@@ -544,7 +555,7 @@ int playAgain(){
         if (strcmp(usrInput, "no\n") == 0 || strcmp(usrInput, "2\n") == 0){
             break;
         }
-        printf("\n\nInvalid input. Please enter 1 or 2 or type yes or no!\n\n");
+        printf("\n\nInvalid input. Please enter 1 or 2, or type yes or no!\n\n");
         
     }
     return 0;
@@ -973,6 +984,9 @@ void upgradeAdd(struct player *ptrPlayer, struct upgrade *ptrUpg, int upgInput){
         case 11:
             (ptrUpg->explosiveAtk)++;
             break;
+        case 12:
+            ptrUpg->isBalloonAtk = 1;
+            break;
         default:
             printf("\nConfidence and Coolness buff! All upgrades Declined!!\n\n");
             break;
@@ -983,7 +997,7 @@ void upgradeAdd(struct player *ptrPlayer, struct upgrade *ptrUpg, int upgInput){
 }
 
 int upgradeCheckpoint(struct upgrade *ptrUpg){
-    int upgNumTotal = 11, option1, option2, option3;
+    int upgNumTotal = 12, option1, option2, option3;
 
     char upgSelect[3];
     char upg1[32] = "Saw-Scaled Venomous Enrichment\n";    //poison ability
@@ -992,11 +1006,13 @@ int upgradeCheckpoint(struct upgrade *ptrUpg){
     char upg4[29] = "Macrotis Velox's Enchanment\n";       //sneak attack to bypass battle
     char upg5[25] = "Atelerix's Amalgamation\n";           //increase pw damage
     char upg6[17] = "Elixir of Dyggo\n";                   //extra life
-    char upg7[35] = "Acheron's Staff of Reaving Bedlam\n"; //last stand attack
-    char upg8[19] = "Istrian's Blanket\n";                 //sleep attack
+    char upg7[35] = "Acheron's Staff of Reaving Bedlam\n"; //player gets brought back to life and has to kill monster in next attack to proceed (last stand)
+    char upg8[19] = "Istrian's Blanket\n";                 //monster does no damage for 1 turn (blanket atk)
     char upg9[25] = "Arms of Avaritia's Army\n";           //gain pw
     char upg10[20] = "Ashes of Cappensis\n";               //reduce monster starting health
-    char upg11[22] = "Wolfram Psora Device\n";             //explosive attack
+    char upg11[22] = "Wolfram Psora Device\n";             //player sacrifices 1 turn doing no damage but significant damgae is dealt to monster in 2 turns (explosive atk)
+    char upg12[17] = "Luach's Balloon\n";                  //significant damage is dealt to monster but there is a chance of damage also being dealt to player
+    
     char upgDesc1[149] = UPGDESCRIPTION1;
     char upgDesc2[226] = UPGDESCRIPTION2;
     char upgDesc3[184] = UPGDESCRIPTION3;
@@ -1008,9 +1024,10 @@ int upgradeCheckpoint(struct upgrade *ptrUpg){
     char upgDesc9[384] = UPGDESCRIPTION9;
     char upgDesc10[598] = UPGDESCRIPTION10;
     char upgDesc11[882] = UPGDESCRIPTION11;
+    char upgDesc12[956] = UPGDESCRIPTION12;
 
-    char *upgArr[11] = {upg1, upg2, upg3, upg4, upg5, upg6, upg7, upg8, upg9, upg10, upg11};
-    char *upgArrDesc[11] = {upgDesc1, upgDesc2, upgDesc3, upgDesc4, upgDesc5, upgDesc6, upgDesc7, upgDesc8, upgDesc9, upgDesc10, upgDesc11};
+    char *upgArr[12] = {upg1, upg2, upg3, upg4, upg5, upg6, upg7, upg8, upg9, upg10, upg11, upg12};
+    char *upgArrDesc[12] = {upgDesc1, upgDesc2, upgDesc3, upgDesc4, upgDesc5, upgDesc6, upgDesc7, upgDesc8, upgDesc9, upgDesc10, upgDesc11, upgDesc12};
 
     while (1){
         option1 = rand() % upgNumTotal;
@@ -1057,6 +1074,21 @@ void ashesDecayFunction(struct monster *mPtr, struct upgrade *upgPtr){
     int monsterHpDecr = mPtr->hp * (0.08 * upgPtr->ashesAtk);
     mPtr->hp -= monsterHpDecr;
     printf("\nThe curse of the ashes weakens the monster upon approach, dealing %d damage points!\n\n", monsterHpDecr);
+    return;
+}
+
+void balloonAtkFunction(struct player *playerPtr, struct monster *monsterPtr, struct upgrade *upgPtr){
+    int successChance = (rand() % 10) + 1, dmgToMonster = 80, dmgToPlayer = 40;
+
+    upgPtr->isBalloonAtk = 0;
+    monsterPtr->hp -= dmgToMonster;
+
+    if (successChance > 5){
+        playerPtr->hp -= dmgToPlayer;
+        printf("\nThe spirits become untethered from the balloon, wreaking havoc and dealing %d damage to the monster, while also inflicting %d damage points onto you!\n", dmgToMonster, dmgToPlayer);
+        return;
+    } 
+    printf("\nYou use the cursed balloon, and the spirits are unleashed, dealing %d damage to the monster! They turn docile afterwards and become unbounded by the object, being free to rest!\n", dmgToMonster);
     return;
 }
 
@@ -1134,8 +1166,8 @@ int sneakAtkFunction(struct player *playerPtr, struct monster *mPtr, struct upgr
         displayMsg(monsterNum, deathMsg);
         printf("\nYou use the potion and successfully sneak past the monster. You attack the creature from behind and defeat it in a single blow!\n");
         if (monsterNum != 5){
-            printf("\nYou gain %d shield for defeating the monster!\n", mPtr->shieldIncrOnDeath);
             playerPtr->shield += mPtr->shieldIncrOnDeath;
+            printf("\nYou gain %d shield for defeating the monster!\n", mPtr->shieldIncrOnDeath);
         }
         return 1;
     }
