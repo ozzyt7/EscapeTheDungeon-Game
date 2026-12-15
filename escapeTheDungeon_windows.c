@@ -426,7 +426,7 @@ int battleFunction(struct player *ptrPlayer, struct monster *monsterPtr, struct 
         }
 
         if (firstMsgDisplay){
-	        //displayMsg(monsterPtr->monsterNum, monsterPtr->monsterMsg[2]);
+	        displayMsg(monsterPtr->monsterNum, monsterPtr->monsterMsg[2]);
             firstMsgDisplay--;
         }
         if (secondPhaseTrigger && secondPhaseDisplay){ 
