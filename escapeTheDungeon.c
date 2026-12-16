@@ -680,9 +680,9 @@ int critChance(struct player *ptrPlayer){
     int critNum = (rand() % 10) + 1;
 
     if (critNum > 9){
-	(ptrPlayer->critCount)++;
+	    (ptrPlayer->critCount)++;
         if (ptrPlayer->critCount > 1){
-	    ptrPlayer->atkDmg += 10;
+	        ptrPlayer->atkDmg += 10;
 	    }
         return 1;
     }
