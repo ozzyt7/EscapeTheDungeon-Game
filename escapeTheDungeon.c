@@ -108,7 +108,7 @@ struct monster {
     int dmg;
     int monsterNum;
     int shieldIncrOnDeath; 
-    char *monsterMsg[6];  //index 0 = NameTag display, index 1 = Name regular, index 2 = First msg, index 3 = Death msg, index 4 = Death msg on usr death, index 5 = second phase message
+    char *monsterMsg[6];  //index 0 = NameTag display, index 1 = Name regular, index 2 = First msg, index 3 = Death msg, index 4 = Death msg on usr death, index 5 = Second phase message
 };
 
 //Game functions
@@ -453,7 +453,7 @@ int battleFunction(struct player *ptrPlayer, struct monster *monsterPtr, struct 
         
         printf("\nHealth: %d \t Shield: %d \t Power Attacks: %d\n", ptrPlayer->hp, ptrPlayer->shield, ptrPlayer->pw);
         if (ptrUpg->explosiveAtk){
-            printf("[1] Basic Attack\t[2] Power Attack\t[3] Enhanced Attack\t[4] Wolfram Psora Device\n\nChoose your attack: ");
+            printf("[1] Basic Attack\t[2] Power Attack\t[3] Enhanced Attack\t[4] Psora Device\n\nChoose your attack: ");
         }
         else{
             printf("[1] Basic Attack \t [2] Power Attack \t [3] Enhanced Attack\n\nChoose your attack: ");
@@ -604,7 +604,7 @@ int atkFunction(int input, struct player *ptrPlayer, struct monster *ptrMonster,
             break;
         case 4:
             if (!ptrUpg->explosiveAtk){
-                printf("\nInvalid Input. You haven't acquired the Wolfram Psora Device yet!\n\n");
+                printf("\nInvalid Input. You haven't acquired the Psora Device yet!\n\n");
                 return 0;
             }
             if (ptrUpg->explosiveAtk && ptrUpg->explosiveTimer){
@@ -1011,7 +1011,7 @@ int upgradeCheckpoint(struct upgrade *ptrUpg){
     char upg8[19] = "Istrian's Blanket\n";                 //monster does no damage for 1 turn (blanket atk)
     char upg9[25] = "Arms of Avaritia's Army\n";           //gain pw
     char upg10[20] = "Ashes of Cappensis\n";               //reduce monster starting health
-    char upg11[22] = "Wolfram Psora Device\n";             //player sacrifices 1 turn doing no damage but significant damage is dealt to monster in 2 turns (explosive atk)
+    char upg11[14] = "Psora Device\n";                     //player sacrifices 1 turn doing no damage but significant damage is dealt to monster in 2 turns (explosive atk)
     char upg12[17] = "Luach's Balloon\n";                  //significant damage is dealt to monster but there is a chance of damage also being dealt to player
     
     char upgDesc1[149] = UPGDESCRIPTION1;
@@ -1165,7 +1165,7 @@ int sneakAtkFunction(struct player *playerPtr, struct monster *mPtr, struct upgr
                 break;
         }
         displayMsg(monsterNum, deathMsg);
-        printf("\nYou use the potion and successfully sneak past the monster. You attack the creature from behind and defeat it in a single blow!\n");
+        printf("\nYou use the potion and successfully sneak past the monster. You attack the creature from behind and defeat it in a single blow!\n\n");
         if (monsterNum != 5){
             playerPtr->shield += mPtr->shieldIncrOnDeath;
             printf("\nYou gain %d shield for defeating the monster!\n", mPtr->shieldIncrOnDeath);
@@ -1367,140 +1367,139 @@ void fourthMonsterDisplayDeath(){
 }
 
 void fifthMonsterDisplayP1(){
-    printf("                                               _____\n");
-    printf("                                               {###}       /\\\n");
-    printf("                                               |###|    __/  \\\n");
-    printf("                                        ____   {###}   / ____/\n");
-    printf("                                       /    \\  |   |  / /\n");
-    printf("                                      /  /\\  \\/     \\/ /\n");
-    printf("                                     /  /  \\          /\n");
-    printf("                                     \\_/    \\        /\n");
-    printf("                                            |       /\n");
-    printf("                                            |      |\n");   
-    printf("                    -------------------------      --------------------------\n");
-    printf("                    |                                                       |\n");
-    printf("                    |_  ____                                       ______  _|                                 #\n");
-    printf("                     * *   |                                       |     * *                                 #\n");
-    printf("                    / /    |  _____________          ____________  |      \\ \\                               #\n");
-    printf("                   * *    _|    %%%%%%%%%%%%%%%%%%%% \\        / <.$$$$$.>    |_      * *                              #\n");
-    printf("                  / /    [ ]      %%%%%%%%%%%%              <..$$$..>    [ ]      \\ \\                  ####{:}####\n");
-    printf("                 * *    _[ ]       %%%%%%%%               <...$...>    [ ]_      * *                  ###{:}###\n");
-    printf("                / /    [   ]                                       [   ]      \\ \\                 ###{:}###\n");
-    printf("               * *     [_  ]      ---------------------------      [  _]       * *                    |\n");
-    printf("              / /        [ ]     /                           \\     [ ]          \\ \\                   |\n");
-    printf("             * *         [_]     | /\\_____________________/\\ |     [_]           * *                  |\n");
-    printf("            / /            |     |/                         \\|     |              \\ \\              *****\n");
-    printf("           * *             \\_______________________________________/               * *             * ***\n");
-    printf("           \\ \\                                                                      \\ \\           / / |\n");
-    printf("            * *                                                                      * *         * *  |\n");
-    printf("             \\ \\                                                                      \\ \\       / /   |\n");
-    printf("              * *          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^                           * *     * *\n");
-    printf("               \\ \\***-*-*-*^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^                            \\ \\***/ /\n"); 
-    printf("                \\_____*_*_*^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^                             \\_____/\n");
-    printf("                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n");
+    printf("\t\t\t\t\t       _____\n");
+    printf("\t\t\t\t\t       {###}       /\\\n");
+    printf("\t\t\t\t\t       |###|    __/  \\\n");
+    printf("\t\t\t\t\t____   {###}   / ____/\n");
+    printf("\t\t\t\t       /    \\  |   |  / /\n");
+    printf("\t\t\t\t      /  /\\  \\/     \\/ /\n");
+    printf("\t\t\t\t     /  /  \\          /\n");
+    printf("\t\t\t\t     \\_/    \\        /\n");
+    printf("\t\t\t\t\t    |       /\n");
+    printf("\t\t\t\t\t    |      |\n");   
+    printf("\t\t    -------------------------      --------------------------\n");
+    printf("\t\t    |                                                       |\n");
+    printf("\t\t    |_  ____                                       ______  _|                                 #\n");
+    printf("\t\t     * *   |                                       |     * *                                 #\n");
+    printf("\t\t    / /    |  _____________          ____________  |      \\ \\                               #\n");
+    printf("\t\t   * *    _|    %%%%%%%%%%%%%%%%%%%% \\        / <.$$$$$.>    |_      * *                              #\n");
+    printf("\t\t  / /    [ ]      %%%%%%%%%%%%              <..$$$..>    [ ]      \\ \\                  ####{:}####\n");
+    printf("\t\t * *    _[ ]       %%%%%%%%               <...$...>    [ ]_      * *                  ###{:}###\n");
+    printf("\t\t/ /    [   ]                                       [   ]      \\ \\                 ###{:}###\n");
+    printf("\t       * *     [_  ]      ---------------------------      [  _]       * *                    |\n");
+    printf("\t      / /        [ ]     /                           \\     [ ]          \\ \\                   |\n");
+    printf("\t     * *         [_]     | /\\_____________________/\\ |     [_]           * *                  |\n");
+    printf("\t    / /            |     |/                         \\|     |              \\ \\              *****\n");
+    printf("\t   * *             \\_______________________________________/               * *             * ***\n");
+    printf("\t   \\ \\                                                                      \\ \\           / / |\n");
+    printf("\t    * *                                                                      * *         * *  |\n");
+    printf("\t     \\ \\                                                                      \\ \\       / /   |\n");
+    printf("\t      * *          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^                           * *     * *\n");
+    printf("\t       \\ \\***-*-*-*^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^                            \\ \\***/ /\n"); 
+    printf("\t\t\\_____*_*_*^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^                             \\_____/\n");
+    printf("\t\t\t    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n");
 }
 
 void fifthMonsterDisplayP2(){
-    printf("                                                ______\n");
-    printf("                                                {####}       /\\\n");
-    printf("                                                |####|    __/  \\\n");
-    printf("                                         ____   {####}   / ____/\n");
-    printf("                                        /    \\  |    |  / /\n");
-    printf("                                       /  /\\  \\/      \\/ /\n");
-    printf("                                      /  /  \\           /\n");
-    printf("                                      \\_/    \\         /\n");
-    printf("                                             |        /\n");
-    printf("                                             |       |\n");
-    printf("                    --------------------------       --------------------------               #                     #\n");
-    printf("                    |                                                         |                #                   #\n");
-    printf("                    |_  ____      ____________       ____________      ____  _|                #                  #\n");
-    printf("                     * *   |    ------------- \\     / -------------    |   * *                 ########{:}########\n");
-    printf("                    / /    |   ____________  \\ \\   / /  ____________   |    \\ \\                  ######{:}######\n");
-    printf("                   * *    _|     <.$$$$$.> \\  \\ \\ / /  / <.$$$$$.>     |_    * *                  #####{:}#####\n");
-    printf("                  / /    [ ]     <..$$$..>    ;;; ;;;    <..$$$..>     [ ]    \\ \\                  ####{:}####\n");
-    printf("                 * *    _[ ]     <...$...>    +++ +++    <...$...>     [ ]_    * *                  ###{:}###\n");
-    printf("                / /    [   ]                                           [   ]    \\ \\                 ###{:}###\n");
-    printf("               * *     [_  ]      -------------------------------      [  _]     * *                    |\n");
-    printf("              / /        [ ]     /                               \\     [ ]        \\ \\                   |\n");
-    printf("             * *         [_]     | /\\_________________________/\\ |     [_]         * *                  |\n");
-    printf("            / /            |     |/                             \\|     |            \\ \\              *****\n");
-    printf("           * *             \\___________________________________________/             * *             * ***\n");
-    printf("           \\ \\                                                                        \\ \\           / / |\n");
-    printf("            * *                                                                        * *         * *  |\n");
-    printf("             \\ \\                                                                        \\ \\       / /   |\n");
-    printf("              * *          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^                             * *     * *\n");
-    printf("               \\ \\***-*-*-*^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^                              \\ \\***/ /\n");
-    printf("                \\_____*_*_*^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^                               \\_____/\n");
-    printf("                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n");
+    printf("\t\t\t\t\t       _____\n");
+    printf("\t\t\t\t\t       {###}       /\\\n");
+    printf("\t\t\t\t\t       |###|    __/  \\\n");
+    printf("\t\t\t\t\t____   {###}   / ____/\n");
+    printf("\t\t\t\t       /    \\  |   |  / /\n");
+    printf("\t\t\t\t      /  /\\  \\/     \\/ /\n");
+    printf("\t\t\t\t     /  /  \\          /\n");
+    printf("\t\t\t\t     \\_/    \\        /\n");
+    printf("\t\t\t\t\t    |       /\n");
+    printf("\t\t\t\t\t    |      |\n");   
+    printf("\t\t    -------------------------      --------------------------\n");
+    printf("\t\t    |                                                       |\n");
+    printf("\t\t    |_  ____      ____________       ____________      ____  _|                #                  #\n");
+    printf("\t\t     * *   |    ------------- \\     / -------------    |   * *                 ########{:}########\n");
+    printf("\t\t    / /    |   ____________  \\ \\   / /  ____________   |    \\ \\                  ######{:}######\n");
+    printf("\t\t   * *    _|     <.$$$$$.> \\  \\ \\ / /  / <.$$$$$.>     |_    * *                  #####{:}#####\n");
+    printf("\t\t  / /    [ ]     <..$$$..>    ;;; ;;;    <..$$$..>     [ ]    \\ \\                  ####{:}####\n");
+    printf("\t\t * *    _[ ]     <...$...>    +++ +++    <...$...>     [ ]_    * *                  ###{:}###\n");
+    printf("\t\t/ /    [   ]                                           [   ]    \\ \\                 ###{:}###\n");
+    printf("\t       * *     [_  ]      -------------------------------      [  _]     * *                    |\n");
+    printf("\t      / /        [ ]     /                               \\     [ ]        \\ \\                   |\n");
+    printf("\t     * *         [_]     | /\\_________________________/\\ |     [_]         * *                  |\n");
+    printf("\t    / /            |     |/                             \\|     |            \\ \\              *****\n");
+    printf("\t   * *             \\___________________________________________/             * *             * ***\n");
+    printf("\t   \\ \\                                                                        \\ \\           / / |\n");
+    printf("\t    * *                                                                        * *         * *  |\n");
+    printf("\t     \\ \\                                                                        \\ \\       / /   |\n");
+    printf("\t      * *          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^                             * *     * *\n");
+    printf("\t       \\ \\***-*-*-*^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^                              \\ \\***/ /\n");
+    printf("\t\t\\_____*_*_*^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^                               \\_____/\n");
+    printf("\t\t\t   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n");
 }
 
 void fifthMonsterDisplayDeathP1(){
-    printf("                                               _____\n");
-    printf("                                               {###}       /\\\n");
-    printf("                                               |###|    __/  \\\n");
-    printf("                                        ____   {###}   / ____/\n");
-    printf("                                       /    \\  |   |  / /\n");
-    printf("                                      /  /\\  \\/     \\/ /\n");
-    printf("                                     /  /  \\          /\n");
-    printf("                                     \\_/    \\        /\n");
-    printf("                                            |       /\n");
-    printf("                                            |      |\n");
-    printf("                    -------------------------      --------------------------\n");
-    printf("                    |                                                       |\n");
-    printf("                    |_  ____                                       ______  _|                                 #\n");
-    printf("                     * *   |                                       |     * *                                 #\n");
-    printf("                    / /    |  _____________          ____________  |      \\ \\                               #\n");
-    printf("                   * *    _|       \\  /    \\        /    \\  /      |_      * *                              #\n");
-    printf("                  / /    [ ]        \\/                    \\/       [ ]      \\ \\                  ####{:}####\n");
-    printf("                 * *    _[ ]        /\\                    /\\       [ ]_      * *                  ###{:}###\n");
-    printf("                / /    [   ]       /  \\                  /  \\      [   ]      \\ \\                 ###{:}###\n");
-    printf("               * *     [_  ]      ---------------------------      [  _]       * *                    |\n");
-    printf("              / /        [ ]     /                           \\     [ ]          \\ \\                   |\n");
-    printf("             * *         [_]     | /\\_____________________/\\ |     [_]           * *                  |\n");
-    printf("            / /            |     |/                         \\|     |              \\ \\              *****\n");
-    printf("           * *             \\_______________________________________/               * *             * ***\n");
-    printf("           \\ \\                                                                      \\ \\           / / |\n");
-    printf("            * *                                                                      * *         * *  |\n");
-    printf("             \\ \\                                                                      \\ \\       / /   |\n");
-    printf("              * *          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^                           * *     * *\n");
-    printf("               \\ \\***-*-*-*^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^                            \\ \\***/ /\n");
-    printf("                \\_____*_*_*^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^                             \\_____/\n");
-    printf("                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n");
-
+    printf("\t\t\t\t\t       _____\n");
+    printf("\t\t\t\t\t       {###}       /\\\n");
+    printf("\t\t\t\t\t       |###|    __/  \\\n");
+    printf("\t\t\t\t\t____   {###}   / ____/\n");
+    printf("\t\t\t\t       /    \\  |   |  / /\n");
+    printf("\t\t\t\t      /  /\\  \\/     \\/ /\n");
+    printf("\t\t\t\t     /  /  \\          /\n");
+    printf("\t\t\t\t     \\_/    \\        /\n");
+    printf("\t\t\t\t\t    |       /\n");
+    printf("\t\t\t\t\t    |      |\n");   
+    printf("\t\t    -------------------------      --------------------------\n");
+    printf("\t\t    |                                                       |\n");
+    printf("\t\t    |_  ____                                       ______  _|                                 #\n");
+    printf("\t\t     * *   |                                       |     * *                                 #\n");
+    printf("\t\t    / /    |  _____________          ____________  |      \\ \\                               #\n");
+    printf("\t\t   * *    _|       \\  /    \\        /    \\  /      |_      * *                              #\n");
+    printf("\t\t  / /    [ ]        \\/                    \\/       [ ]      \\ \\                  ####{:}####\n");
+    printf("\t\t * *    _[ ]        /\\                    /\\       [ ]_      * *                  ###{:}###\n");
+    printf("\t\t/ /    [   ]       /  \\                  /  \\      [   ]      \\ \\                 ###{:}###\n");
+    printf("\t       * *     [_  ]      ---------------------------      [  _]       * *                    |\n");
+    printf("\t      / /        [ ]     /                           \\     [ ]          \\ \\                   |\n");
+    printf("\t     * *         [_]     | /\\_____________________/\\ |     [_]           * *                  |\n");
+    printf("\t    / /            |     |/                         \\|     |              \\ \\              *****\n");
+    printf("\t   * *             \\_______________________________________/               * *             * ***\n");
+    printf("\t   \\ \\                                                                      \\ \\           / / |\n");
+    printf("\t    * *                                                                      * *         * *  |\n");
+    printf("\t     \\ \\                                                                      \\ \\       / /   |\n");
+    printf("\t      * *          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^                           * *     * *\n");
+    printf("\t       \\ \\***-*-*-*^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^                            \\ \\***/ /\n"); 
+    printf("\t\t\\_____*_*_*^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^                             \\_____/\n");
+    printf("\t\t\t    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n");
 }
 
 void fifthMonsterDisplayDeathP2(){
-    printf("                                                ______\n");
-    printf("                                                {####}       /\\\n");
-    printf("                                                |####|    __/  \\\n");
-    printf("                                         ____   {####}   / ____/\n");
-    printf("                                        /    \\  |    |  / /\n");
-    printf("                                       /  /\\  \\/      \\/ /\n");
-    printf("                                      /  /  \\           /\n");
-    printf("                                      \\_/    \\         /\n");
-    printf("                                             |        /\n");
-    printf("                                             |       |\n");
-    printf("                    --------------------------       --------------------------               #                     #\n");
-    printf("                    |                                                         |                #                   #\n");
-    printf("                    |_  ____      ____________       ____________      ____  _|                #                  #\n");
-    printf("                     * *   |    ------------- \\     / -------------    |   * *                 ########{:}########\n");
-    printf("                    / /    |   ____________  \\ \\   / /  ____________   |    \\ \\                  ######{:}######\n");
-    printf("                   * *    _|        \\  /   \\  \\ \\ / /  /   \\  /        |_    * *                  #####{:}#####\n");
-    printf("                  / /    [ ]         \\/       ;;; ;;;       \\/         [ ]    \\ \\                  ####{:}####\n");
-    printf("                 * *    _[ ]         /\\       +++ +++       /\\         [ ]_    * *                  ###{:}###\n");
-    printf("                / /    [   ]        /  \\                   /  \\        [   ]    \\ \\                 ###{:}###\n");
-    printf("               * *     [_  ]      -------------------------------      [  _]     * *                    |\n");
-    printf("              / /        [ ]     /                               \\     [ ]        \\ \\                   |\n");
-    printf("             * *         [_]     | /\\_________________________/\\ |     [_]         * *                  |\n");
-    printf("            / /            |     |/                             \\|     |            \\ \\              *****\n");
-    printf("           * *             \\___________________________________________/             * *             * ***\n");
-    printf("           \\ \\                                                                        \\ \\           / / |\n");
-    printf("            * *                                                                        * *         * *  |\n");
-    printf("             \\ \\                                                                        \\ \\       / /   |\n");
-    printf("              * *          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^                             * *     * *\n");
-    printf("               \\ \\***-*-*-*^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^                              \\ \\***/ /\n");
-    printf("                \\_____*_*_*^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^                               \\_____/\n");
-    printf("                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n");
+    printf("\t\t\t\t\t       _____\n");
+    printf("\t\t\t\t\t       {###}       /\\\n");
+    printf("\t\t\t\t\t       |###|    __/  \\\n");
+    printf("\t\t\t\t\t____   {###}   / ____/\n");
+    printf("\t\t\t\t       /    \\  |   |  / /\n");
+    printf("\t\t\t\t      /  /\\  \\/     \\/ /\n");
+    printf("\t\t\t\t     /  /  \\          /\n");
+    printf("\t\t\t\t     \\_/    \\        /\n");
+    printf("\t\t\t\t\t    |       /\n");
+    printf("\t\t\t\t\t    |      |\n");   
+    printf("\t\t    -------------------------      --------------------------\n");
+    printf("\t\t    |                                                       |\n");
+    printf("\t\t    |_  ____      ____________       ____________      ____  _|                #                  #\n");
+    printf("\t\t     * *   |    ------------- \\     / -------------    |   * *                 ########{:}########\n");
+    printf("\t\t    / /    |   ____________  \\ \\   / /  ____________   |    \\ \\                  ######{:}######\n");
+    printf("\t\t   * *    _|        \\  /   \\  \\ \\ / /  /   \\  /        |_    * *                  #####{:}#####\n");
+    printf("\t\t  / /    [ ]         \\/       ;;; ;;;       \\/         [ ]    \\ \\                  ####{:}####\n");
+    printf("\t\t * *    _[ ]         /\\       +++ +++       /\\         [ ]_    * *                  ###{:}###\n");
+    printf("\t\t/ /    [   ]        /  \\                   /  \\        [   ]    \\ \\                 ###{:}###\n");
+    printf("\t       * *     [_  ]      -------------------------------      [  _]     * *                    |\n");
+    printf("\t      / /        [ ]     /                               \\     [ ]        \\ \\                   |\n");
+    printf("\t     * *         [_]     | /\\_________________________/\\ |     [_]         * *                  |\n");
+    printf("\t    / /            |     |/                             \\|     |            \\ \\              *****\n");
+    printf("\t   * *             \\___________________________________________/             * *             * ***\n");
+    printf("\t   \\ \\                                                                        \\ \\           / / |\n");
+    printf("\t    * *                                                                        * *         * *  |\n");
+    printf("\t     \\ \\                                                                        \\ \\       / /   |\n");
+    printf("\t      * *          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^                             * *     * *\n");
+    printf("\t       \\ \\***-*-*-*^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^                              \\ \\***/ /\n");
+    printf("\t\t\\_____*_*_*^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^                               \\_____/\n");
+    printf("\t\t\t   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n");
 }
 
 void endDisplay(){
