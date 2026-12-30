@@ -151,6 +151,7 @@ void fifthMonsterDisplayP1();
 void fifthMonsterDisplayP2();
 void fifthMonsterDisplayDeathP1();
 void fifthMonsterDisplayDeathP2();
+void petDisplay();
 void endDisplay();
 
 
