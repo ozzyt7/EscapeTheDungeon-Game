@@ -153,6 +153,7 @@ void fifthMonsterDisplayP1();
 void fifthMonsterDisplayP2();
 void fifthMonsterDisplayDeathP1();
 void fifthMonsterDisplayDeathP2();
+void petDisplay();
 void endDisplay();
 
 
@@ -1499,6 +1500,24 @@ void fifthMonsterDisplayDeathP2(){
     printf("\t       \\ \\***-*-*-*^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^                              \\ \\***/ /\n");
     printf("\t\t\\_____*_*_*^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^                               \\_____/\n");
     printf("\t\t\t   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n");
+}
+
+void petDisplay(){
+	printf("    _____________________________\n");
+	printf("   |   _________     _________   |\n");
+	printf("   |   |_______|     |_______|   |\n");
+	printf("  <      | * |         | * |      >\n");
+	printf("  /      | * |         | * |      \\\n");
+	printf(" /  ++++ |___|         |___| ++++  \\\n");
+	printf("<   +  +        [;;;]        +  +   >\n");
+	printf(" \\   +          [;;;]          +   /\n");
+	printf("  <  +    = =           = =    +  >\n");
+	printf("   \\_      :             :      _/\n");
+	printf("    |     _________________     |\n");
+	printf("    |____/____} {___} {____\\____|\n");
+	printf("              } {   } {\n");
+	printf("              } {   } {\n");
+	printf("              \\./   \\./\n");	
 }
 
 void endDisplay(){
