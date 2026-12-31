@@ -266,8 +266,6 @@ int battleFunction(Player *ptrPlayer, Monster *monsterPtr, Upgrade *ptrUpg){
 
         if (ptrUpg->rewindAbility){
             takeSnapshotHp(ptrPlayer, monsterPtr, 1);
-            gameState.isUsableItemExpiredLastTurn = 0;
-            gameState.usableItemIndex = 0;
         }
 
         if (monsterPtr->hasStaggerMeter || ptrUpg->isLifeStealActive){
@@ -327,6 +325,10 @@ int battleFunction(Player *ptrPlayer, Monster *monsterPtr, Upgrade *ptrUpg){
             rewindFunction(&firstMsgDisplay, isFirstRoundPrevRound, ptrPlayer, monsterPtr, ptrUpg);
             sleep(2);
             continue;
+        }
+        if (ptrUpg->rewindAbility && gameState.isUsableItemExpiredLastTurn){
+            gameState.isUsableItemExpiredLastTurn = 0;
+            gameState.usableItemIndex = 0;
         }
         if (ptrUpg->numPets){
             petFunction(monsterPtr, ptrUpg);
