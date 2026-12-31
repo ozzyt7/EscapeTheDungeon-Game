@@ -1,5 +1,5 @@
 #include <stdio.h>
-#include <unistd.h>
+#include <windows.h>
 #include <string.h>
 #include <ctype.h>
 #include <stdlib.h>
