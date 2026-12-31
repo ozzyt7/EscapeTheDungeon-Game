@@ -83,7 +83,7 @@ int main(){
         initializeUsableItemsTimers();
         
         //Start game
-        for (int i = 4; i < lenMonsterArr; i++){
+        for (int i = 0; i < lenMonsterArr; i++){
             int phaseResult = battleFunction(playerPtr, *(monsterPtrs + i), upgPtr);
 
             if (!phaseResult){
@@ -266,8 +266,6 @@ int battleFunction(Player *ptrPlayer, Monster *monsterPtr, Upgrade *ptrUpg){
 
         if (ptrUpg->rewindAbility){
             takeSnapshotHp(ptrPlayer, monsterPtr, 1);
-            gameState.isUsableItemExpiredLastTurn = 0;
-            gameState.usableItemIndex = 0;
         }
 
         if (monsterPtr->hasStaggerMeter || ptrUpg->isLifeStealActive){
@@ -290,7 +288,6 @@ int battleFunction(Player *ptrPlayer, Monster *monsterPtr, Upgrade *ptrUpg){
         printf("\nHealth: %d \t Shield: %d \t Power Attacks: %d\n", ptrPlayer->hp, ptrPlayer->shield, ptrPlayer->pw);
         printf("[1] Basic Attack \t [2] Power Attack \t [3] Enhanced Attack");
         if (ptrUpg->usableItemsActive){
-            printf("\n\nAbilities: ");
             int upgUsableDisplay = 0;
             for (int i = 0; i < lenArrItems; i++){
                 if (**(ptrUpg->usableItems + i)){
@@ -327,6 +324,10 @@ int battleFunction(Player *ptrPlayer, Monster *monsterPtr, Upgrade *ptrUpg){
             rewindFunction(&firstMsgDisplay, isFirstRoundPrevRound, ptrPlayer, monsterPtr, ptrUpg);
             Sleep(2);
             continue;
+        }
+        if (ptrUpg->rewindAbility && gameState.isUsableItemExpiredLastTurn){
+            gameState.isUsableItemExpiredLastTurn = 0;
+            gameState.usableItemIndex = 0;
         }
         if (ptrUpg->numPets){
             petFunction(monsterPtr, ptrUpg);
