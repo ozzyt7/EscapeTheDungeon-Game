@@ -14,9 +14,9 @@ Linux/macOs: Use escapeTheDungeon.c
 When compiling, make sure to compile all .c files in their respective directories.
 <br>
 <br>
-Example using GCC on macOs: 
+Example using GCC on macOs:
 gcc escapeTheDungeon.c player/player.c monster/monster.c upgrade/upgrade.c images/images.c -o game  
 <br>
 <br>
-Then run the executable: 
+Then run the executable:
 ./game
