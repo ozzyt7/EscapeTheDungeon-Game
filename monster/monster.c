@@ -177,12 +177,12 @@ int staggerFunction(Monster *monsterPtr, Player *playerPtr){
     if (monsterPtr->isStaggeredForRound == 4){
         monsterPtr->isStaggeredForRound = 0;
         playerPtr->staggerDmg = 0;
-        printf("stagger period has ended\n");
+        printf("\nThe stagger period has ended\n");
         return 0;
 
     }
     (monsterPtr->isStaggeredForRound)++;
-    printf("Enemy is staggered\n");
+    printf("\nThe monster is staggered! Inflict as much damage as possible!!\n");
     return 1;
 }
 

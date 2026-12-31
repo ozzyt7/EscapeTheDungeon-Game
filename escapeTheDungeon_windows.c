@@ -291,7 +291,6 @@ int battleFunction(Player *ptrPlayer, Monster *monsterPtr, Upgrade *ptrUpg){
         printf("[1] Basic Attack \t [2] Power Attack \t [3] Enhanced Attack");
         if (ptrUpg->usableItemsActive){
             printf("\n\nAbilities: ");
-            printf("%d", ptrUpg->usableItemsActive);
             int upgUsableDisplay = 0;
             for (int i = 0; i < lenArrItems; i++){
                 if (**(ptrUpg->usableItems + i)){
