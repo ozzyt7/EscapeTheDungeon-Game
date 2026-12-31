@@ -1,0 +1,16 @@
+void firstMonsterDisplay(void);
+void firstMonsterDisplayDeath(void);
+void secondMonsterDisplay(void);
+void secondMonsterDisplayDeath(void);
+void thirdMonsterDisplay(void);
+void thirdMonsterDisplayDeath(void);
+void fourthMonsterDisplay(void);
+void fourthMonsterDisplayDeath(void);
+void fifthMonsterDisplay(void);
+void fifthMonsterDisplayDeath(void);
+void sixthMonsterDisplayP1(void);
+void sixthMonsterDisplayP2(void);
+void sixthMonsterDisplayDeathP1(void);
+void sixthMonsterDisplayDeathP2(void);
+void petDisplay(void);
+void endDisplay(void);
