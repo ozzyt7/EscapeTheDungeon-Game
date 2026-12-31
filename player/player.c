@@ -127,7 +127,7 @@ int atkFunction(int input, int lenUpgArr, int prevRound, Player *ptrPlayer, Mons
                         break;
                     default:
                         printf("\nInvalid Input. Please select the number associated with the attack or ability you wish to use!\n\n");
-                        break;
+                        return 0;
                 }
                 break;
             }
