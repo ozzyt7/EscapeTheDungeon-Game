@@ -14,10 +14,10 @@ void initializeMonsters(void){
     firstM.monsterNum = 1;
     firstM.shieldIncrOnDeath = 30;
     firstM.isSkipTurn = 0;
-    firstM.hasStaggerMeter = 1;
+    firstM.hasStaggerMeter = 0;
     firstM.isStaggeredForRound = 0;
-    firstM.hasLifeSteal = 1;
-    firstM.lifeStealMultiplier = 0.3;
+    firstM.hasLifeSteal = 0;
+    firstM.lifeStealMultiplier = 0.0;
 
     secondM.hp = 120;
     secondM.dmg = 10;
@@ -49,7 +49,7 @@ void initializeMonsters(void){
     fourthM.hasLifeSteal = 0;
     fourthM.lifeStealMultiplier = 0.0;
 
-    fifthM.hp = 100;
+    fifthM.hp = 300;
     fifthM.dmg = 20;
     fifthM.monsterNum = 5;
     fifthM.shieldIncrOnDeath = 180;
