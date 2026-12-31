@@ -83,7 +83,7 @@ int main(){
         initializeUsableItemsTimers();
         
         //Start game
-        for (int i = 4; i < lenMonsterArr; i++){
+        for (int i = 0; i < lenMonsterArr; i++){
             int phaseResult = battleFunction(playerPtr, *(monsterPtrs + i), upgPtr);
 
             if (!phaseResult){
