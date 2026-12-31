@@ -11,7 +11,7 @@ void initializePlayer(void){
     user.hp = 120;
     user.shield = 0;
     user.atkDmg = 10;
-    user.pw = 10;
+    user.pw = 5;
     user.pwDmg = 30; 
     user.eDmg = 50;
     user.eHpTaken = 30;
