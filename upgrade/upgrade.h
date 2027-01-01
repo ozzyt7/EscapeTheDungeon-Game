@@ -150,7 +150,7 @@ typedef struct Monster Monster;
 "Use this book and open a portal to a meteor shower dealing 35 damage points to a monster for 2 turns!\n"
 
 #define UPGDESCRIPTION21 \
-"Chug this potion during battle and deal 50% more damage on all attacks for the next 3 turns!\n"
+"Chug this potion during battle and deal 60% more damage on all attacks for the next 3 turns!\n"
 
 #define UPGDESCRIPTION22 \
 "Ring the bell and increase the chance of getting a critical hit by 10%!\n"
