@@ -122,15 +122,15 @@ typedef struct Monster Monster;
 "The Mellori realm is the grounds where the Libitir feast. A cursed species populated by creatures who seek out those who aren't quite alive nor fully " \
 "dead. Their candidates are the ones who roam haphazardly,\nbeing unable to identify themselves amongst the living, or those who have died horrific deaths, and their " \
 "souls remain trapped in the mortal plane. The Libitir prey on these individuals, with their carnal\ninstincts having the ability to pick up their scent planets " \
-"away. Once they find their target, they savagely drain their life force, leaving the victim shriveled and rotten. Ingest the flesh of a Libitir\nto gain its power " \
+"away. Once they find their target, they savagely drain their life force, leaving the victim a mere shriveled corpse. Ingest the flesh of a Libitir\nto gain its power " \
 "and obtain 20% life steal on all attacks dealt to monsters!\n"
  
 #define UPGDESCRIPTION16 \
 "Hundreds of blocks of ice circulate throughout the Thoth galaxy. When light hits these chunks, it diffracts into bundles of beams. When enough of these diffractions " \
-"occur, light interferes, creating\nmassive collections of narrow light at differing wavelengths, giving birth to what locals dub a light forest, due to the upright " \
+"occur, light interferes, creating\nmassive collections of narrow light, giving birth to what locals dub a light forest, due to the upright " \
 "beams resembling trees. They are classfied as environments having their own\necosystem made up of countless light-based species. The Satyrs, gigantic furry animals " \
 "resides in one of these forests called Nutalli. They have been hunted over centuries for their healing and\npreservation properties, teetering on extinction with " \
-"only one remaining in Nutalli. Use the heart of Satyrs to reduce the health lost when using Enhanced Attack by 20%!\n"
+"only one remaining in Nutalli. Use this heart to reduce the health lost when using Enhanced Attack by 20%!\n"
 
 #define UPGDESCRIPTION17 \
 "The planet Coffeyi is overrun with malevolent monsters that wreak havoc and seek to cause a cataclysmic event that will end the world. A young boy, Anno and his " \
@@ -150,7 +150,7 @@ typedef struct Monster Monster;
 "Use this book and open a portal to a meteor shower dealing 35 damage points to a monster for 2 turns!\n"
 
 #define UPGDESCRIPTION21 \
-"Chug this brew during battle and deal 50% more damage on all attacks for the next 3 turns!\n"
+"Chug this potion during battle and deal 50% more damage on all attacks for the next 3 turns!\n"
 
 #define UPGDESCRIPTION22 \
 "Ring the bell and increase the chance of getting a critical hit by 10%!\n"

@@ -277,7 +277,6 @@ void poisonFunction(Monster *mPtr, Upgrade *upgPtr){
     if (upgPtr->potionTimer){
         poisonDmg += potionAtkEffect(upgPtr, poisonDmg);
     }
-
     printf("\nPoison flows through the monster, inflicting %d damage points!\n", poisonDmg);
     return;
 }
