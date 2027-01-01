@@ -170,7 +170,7 @@ int battleFunction(Player *ptrPlayer, Monster *monsterPtr, Upgrade *ptrUpg){
         case 5:
             printf("The Fifth Monster Approaches\n");
             Sleep(1);
-            printf("\nThis creature has a stagger meter and 20%% life steal. Build the meter by inflicting damage. Once the meter is full, all non-upgrade attacks do 50%% more damage for 3 turns.\n");
+            printf("\nThis creature has a stagger meter and 20%% life steal. Build the meter by inflicting damage. Once the meter is full, all attacks do 60%% more damage for 3 turns.\n");
             Sleep(2);
             break;
         default:
@@ -580,13 +580,13 @@ int upgradeCheckpoint(Upgrade *ptrUpg){
     char upgDesc12[956] = UPGDESCRIPTION12;
     char upgDesc13[995] = UPGDESCRIPTION13;
     char upgDesc14[1163] = UPGDESCRIPTION14;
-    char upgDesc15[696] = UPGDESCRIPTION15;
-    char upgDesc16[796] = UPGDESCRIPTION16;
+    char upgDesc15[699] = UPGDESCRIPTION15;
+    char upgDesc16[735] = UPGDESCRIPTION16;
     char upgDesc17[883] = UPGDESCRIPTION17;
     char upgDesc18[81] = UPGDESCRIPTION18;
     char upgDesc19[74] = UPGDESCRIPTION19;
     char upgDesc20[103] = UPGDESCRIPTION20;
-    char upgDesc21[92] = UPGDESCRIPTION21;
+    char upgDesc21[94] = UPGDESCRIPTION21;
     char upgDesc22[73] = UPGDESCRIPTION22;
 
     char *upgArr[22] = {upg1, upg2, upg3, upg4, upg5, upg6, upg7, upg8, upg9, upg10, upg11, upg12, upg13, upg14, upg15, upg16, upg17, upg18, upg19, upg20, upg21, upg22};
